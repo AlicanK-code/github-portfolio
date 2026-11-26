@@ -4,466 +4,485 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alican Kaplan | Portfolio</title>
-    <meta name="description" content="Alican Kaplan: Computer Science graduate in London building full-stack web apps and evaluating frontier AI agents.">
-    <meta name="theme-color" content="#0b0d12">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0d12'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23f5a35c'>AK</text></svg>">
+    <meta name="description" content="Alican Kaplan: AI evaluation and software engineering. Benchmarks, evaluation tooling and shipped web apps, each linked to its code and data.">
+    <meta name="theme-color" content="#f6f2e8">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23f6f2e8'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23b0502a'>AK</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2026-11-26">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Caveat:wght@500;600&family=Allura&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        // Apply a saved theme before first paint so the page doesn't flash
+        try {
+            const t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="styles.css?v=2026-11-26.2">
 </head>
 <body>
 
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <nav class="nav container" aria-label="Main">
-            <a href="#top" class="brand" aria-label="Alican Kaplan, back to top">
-                <span class="brand-mark">AK</span>
-                <span class="brand-name">Alican Kaplan</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact" class="nav-cta">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="top">
+        <div class="wrap">
+            <a href="#top" class="name">Alican Kaplan</a>
+            <nav aria-label="Main">
+                <a href="#entries">Entries</a>
+                <a href="#experience" class="hide-sm">Experience</a>
+                <a href="#toolkit" class="hide-sm">Toolkit</a>
+                <a href="#contact">Contact</a>
+                <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </nav>
+        </div>
     </header>
 
-    <main id="main">
+    <div class="book">
+    <span class="ribbon" aria-hidden="true"></span>
+    <main id="top">
 
-        <!-- Hero -->
-        <section id="top" class="hero">
-            <div class="hero-glow" aria-hidden="true"></div>
-            <div class="container hero-inner">
-                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>London, UK · Open to opportunities</p>
-                <h1>Hi, I'm Alican.<br><span class="gradient-text">I build software and evaluate AI agents.</span></h1>
-                <p class="hero-lede">
-                    Computer Science graduate working on frontier LLM agent evaluation at Fleet AI.
-                    I ship full-stack web apps with React, TypeScript and Node.js, and I have a background in
-                    healthcare data analysis.
-                </p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">View my work</a>
-                    <a href="#contact" class="btn btn-ghost">Get in touch</a>
-                </div>
-                <ul class="hero-social" aria-label="Profiles">
-                    <li><a href="https://github.com/AlicanK-code" target="_blank" rel="noopener">GitHub</a></li>
-                    <li><a href="https://linkedin.com/in/alican-kaplan-131208285" target="_blank" rel="noopener">LinkedIn</a></li>
-                    <li><a href="mailto:alicank996@gmail.com">alicank996@gmail.com</a></li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- About -->
-        <section id="about" class="section">
-            <div class="container about-grid">
+        <!-- Cover -->
+        <div class="wrap">
+            <div class="layout cover">
+                <div class="cover-spacer"></div>
                 <div>
-                    <p class="section-label">01 · About</p>
-                    <h2>Engineer by training, evaluator by trade.</h2>
-                </div>
-                <div class="about-copy">
-                    <p>
-                        I graduated from <strong>City St George's, University of London</strong> with a BSc (Hons) in
-                        Computer Science (2:1). Today I'm part of the core team at <strong>Fleet AI</strong>, where I design
-                        benchmark datasets and verifiable rubrics for frontier LLM agents, lead environment QA, and mentor
-                        a team of writers and QAs.
+                    <svg class="quill-art" viewBox="0 0 220 262" aria-hidden="true">
+                        <!-- quill feather, drawn in ink line-art -->
+                        <path class="feather" d="M134 116 C118 96 122 70 140 56 C158 42 178 26 196 14 C196 34 188 70 174 90 C164 104 150 114 138 118 Z"/>
+                        <g class="barbs">
+                            <path d="M136 113 l-10 -3"/><path d="M145 98 l-15 -6"/><path d="M155 82 l-16 -7"/>
+                            <path d="M164 67 l-14 -7"/><path d="M173 52 l-11 -6"/><path d="M182 37 l-7 -4"/>
+                            <path d="M128 128 q-8 -2 -12 -9"/><path d="M127 132 q6 3 13 1"/><path d="M124 136 q-7 0 -11 -5"/>
+                            <path d="M145 98 l10 3"/><path d="M155 82 l12 2"/><path d="M164 67 l11 1"/><path d="M173 52 l9 0"/>
+                        </g>
+                        <path class="shaft" d="M196 14 L104 166"/>
+                        <!-- inkwell -->
+                        <rect class="bottle" x="84" y="148" width="52" height="9" rx="4"/>
+                        <rect class="bottle" x="91" y="155" width="38" height="14" rx="2"/>
+                        <path class="bottle" d="M58 196 Q58 170 84 168 L136 168 Q162 170 162 196 L162 236 Q162 248 150 248 L70 248 Q58 248 58 236 Z"/>
+                        <path class="shine" d="M70 204 Q70 186 86 181"/>
+                        <rect class="tag" x="82" y="204" width="56" height="26" rx="2"/>
+                        <text class="tag-text" x="110" y="223" text-anchor="middle">ink</text>
+                        <!-- a few drops -->
+                        <ellipse class="bottle" cx="182" cy="251" rx="15" ry="4"/>
+                        <circle class="bottle" cx="173" cy="238" r="3"/>
+                        <circle class="bottle" cx="192" cy="241" r="2"/>
+                        <circle class="bottle" cx="44" cy="246" r="2.5"/>
+                    </svg>
+                    <span class="stamp">Notes &amp; findings · 2024–2026</span>
+                    <h1>Alican Kaplan</h1>
+                    <p class="role">AI evaluation &amp; software engineering</p>
+                    <p class="lede">
+                        On the core team at <a href="https://fleetai.com" target="_blank" rel="noopener">Fleet AI</a>,
+                        I design benchmark datasets and verifiable rubrics for frontier LLM agents. In my own time I
+                        build benchmarks and evaluation tools, and ship web apps with proper tests. These pages log that
+                        work, newest first: what I asked, what I found, and what I'd try next.
                     </p>
-                    <p>
-                        Before that I spent a year as a <strong>Business Information Analyst at West London NHS Trust</strong>,
-                        building statutory reports and dashboards in SQL, Power BI and Tableau. Outside of work I build and
-                        ship my own products and benchmarks, with tests, CI and proper releases.
-                    </p>
-                    <dl class="stats">
-                        <div><dt>500</dt><dd>production-ready AI eval tasks co-delivered</dd></div>
-                        <div><dt>100</dt><dd>writers &amp; QAs mentored</dd></div>
-                        <div><dt>796</dt><dd>tests behind my latest benchmark</dd></div>
-                    </dl>
+                    <span class="note">every entry links to its code &amp; data</span>
+                    <p class="signature" aria-hidden="true">Alican Kaplan</p>
+                    <div class="links">
+                        <a href="https://github.com/AlicanK-code" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://linkedin.com/in/alican-kaplan-131208285" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="mailto:alicank996@gmail.com">alicank996@gmail.com</a>
+                    </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <!-- Experience -->
-        <section id="experience" class="section">
-            <div class="container">
-                <p class="section-label">02 · Experience</p>
-                <h2>Where I've worked</h2>
+        <div class="wrap">
+            <div class="layout" id="entries">
 
-                <ol class="timeline">
-                    <li class="timeline-item reveal">
-                        <div class="timeline-meta">
-                            <span class="date">Feb 2026 – Present</span>
-                            <span class="place">Remote</span>
+                <!-- Index -->
+                <aside class="index" aria-label="Journal index">
+                    <span class="label">Index</span>
+                    <ol>
+                        <li><a href="#e06"><span class="d">Nov 2026 · 06</span>tetris-bench</a></li>
+                        <li><a href="#e05"><span class="d">Oct 2026 · 05</span>AI Evaluation Harness</a></li>
+                        <li><a href="#e04"><span class="d">Oct 2026 · 04</span>Email-Analyser</a></li>
+                        <li><a href="#e03"><span class="d">Oct 2026 · 03</span>Daybreak</a></li>
+                        <li><a href="#e02"><span class="d">Jun 2025 · 02</span>MyHealth</a></li>
+                        <li><a href="#e01"><span class="d">2024 · 01</span>Healthcare funding viz</a></li>
+                    </ol>
+                    <ol class="back-links">
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#toolkit">Toolkit</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ol>
+                </aside>
+
+                <div class="entries">
+
+                    <!-- Entry 06: tetris-bench -->
+                    <article class="entry" id="e06">
+                        <div class="entry-head"><span class="no">Entry 06</span><span class="date">Nov 2026</span><span>Python · pytest · Ollama</span></div>
+                        <h2>tetris-bench</h2>
+                        <p class="q">Do LLMs get better at a task when they're allowed to try again?</p>
+
+                        <p>
+                            Set-up: the model never picks a move. Once per attempt it writes a Python scoring function. The
+                            engine scores every legal move with it and plays the best one, so a full game costs one model call
+                            instead of thousands. After each game the model sees how it did and revises its function. Six
+                            attempts make a chain, and each model runs several independent chains.
+                        </p>
+
+                        <div class="result">
+                            <span class="label">Result</span>
+                            <p><span class="hl">No model improved beyond its own noise.</span> Across four Qwen3 sizes, every median gain sits inside the smallest change its sample could detect. An 8B gain of 11+ points per piece is ruled out.</p>
                         </div>
-                        <div class="timeline-body">
-                            <h3>Member of Core Team <span class="at">· Fleet AI, Inc.</span></h3>
+
+                        <figure>
+                            <span class="note">30B has the widest band: its runs are the noisiest (σ 16.8)</span>
+                            <div class="figure-box">
+                                <div class="legend">
+                                    <span class="l-gain" style="--c: var(--accent)">Median gain per chain</span>
+                                    <span class="l-band">Smallest change the sample could detect</span>
+                                </div>
+                                <svg class="chart" viewBox="0 0 560 290" role="img" aria-labelledby="fig1-cap">
+                                    <!-- y axis: -20..20 points per piece, 5.5px per point, zero at y=140 -->
+                                    <line class="grid" x1="56" x2="548" y1="30" y2="30"/>
+                                    <line class="grid" x1="56" x2="548" y1="85" y2="85"/>
+                                    <line class="grid" x1="56" x2="548" y1="195" y2="195"/>
+                                    <line class="grid" x1="56" x2="548" y1="250" y2="250"/>
+                                    <text x="46" y="34" text-anchor="end">+20</text>
+                                    <text x="46" y="89" text-anchor="end">+10</text>
+                                    <text x="46" y="144" text-anchor="end">0</text>
+                                    <text x="46" y="199" text-anchor="end">−10</text>
+                                    <text x="46" y="254" text-anchor="end">−20</text>
+
+                                    <rect class="band" x="99"  y="80.2" width="60" height="119.7"/>
+                                    <rect class="band" x="216" y="79.4" width="60" height="121.2"/>
+                                    <rect class="band" x="334" y="79.8" width="60" height="120.4"/>
+                                    <rect class="band" x="451" y="34.6" width="60" height="210.8"/>
+                                    <g class="band-edge">
+                                        <line x1="99"  x2="159" y1="80.2"  y2="80.2"/><line x1="99"  x2="159" y1="199.8" y2="199.8"/>
+                                        <line x1="216" x2="276" y1="79.4"  y2="79.4"/><line x1="216" x2="276" y1="200.6" y2="200.6"/>
+                                        <line x1="334" x2="394" y1="79.8"  y2="79.8"/><line x1="334" x2="394" y1="200.2" y2="200.2"/>
+                                        <line x1="451" x2="511" y1="34.6"  y2="34.6"/><line x1="451" x2="511" y1="245.4" y2="245.4"/>
+                                    </g>
+
+                                    <line class="zero" x1="56" x2="548" y1="140" y2="140"/>
+
+                                    <line class="stem" x1="129" x2="129" y1="140" y2="165.5"/><circle class="dot" cx="129" cy="165.5" r="6"/>
+                                    <text class="val" x="141" y="169">−4.63</text>
+                                    <line class="stem" x1="246" x2="246" y1="140" y2="126.2"/><circle class="dot" cx="246" cy="126.2" r="6"/>
+                                    <text class="val" x="258" y="130">+2.51</text>
+                                    <line class="stem" x1="364" x2="364" y1="140" y2="95.8"/><circle class="dot" cx="364" cy="95.8" r="6"/>
+                                    <text class="val" x="376" y="100">+8.04</text>
+                                    <line class="stem" x1="481" x2="481" y1="140" y2="99.5"/><circle class="dot" cx="481" cy="99.5" r="6"/>
+                                    <text class="val" x="493" y="103">+7.37</text>
+
+                                    <!-- pen annotation under the bands -->
+                                    <text class="hand" x="196" y="236">all four stay in their bands</text>
+
+                                    <text x="129" y="274" text-anchor="middle">4B</text>
+                                    <text x="246" y="274" text-anchor="middle">8B</text>
+                                    <text x="364" y="274" text-anchor="middle">14B</text>
+                                    <text x="481" y="274" text-anchor="middle">30B</text>
+                                </svg>
+                            </div>
+                            <figcaption id="fig1-cap">
+                                <b>Fig. 1.</b> Median change in points per piece from first to sixth attempt, per Qwen3 model,
+                                on held-out piece sequences the model never saw. No gain is distinguishable from the model's
+                                own run-to-run noise.
+                            </figcaption>
+                        </figure>
+
+                        <span class="note">lesson: replay the wins too</span>
+                        <p>
+                            One surprise. The best function scored 50.19 points per piece, above a hand-written heuristic
+                            (43.3). My first read: <del>the model learned to reweight its own terms.</del> A replay showed
+                            it had actually repaired two dead terms. Its new weights alone were worth −3.90.
+                        </p>
+
+                        <ul class="obs">
+                            <li>Independent chains with no "best so far" selection, so a rising median can't come from picking winners.</li>
+                            <li>Model-written code runs behind a two-layer sandbox: an AST allowlist plus an isolated interpreter with per-call timeouts.</li>
+                            <li>796 tests. All 229 generated functions are published, so every figure reproduces without a model.</li>
+                        </ul>
+
+                        <div class="todo">
+                            <span class="label">Next</span>
+                            <ul>
+                                <li>Run the history arm, where the model sees all its past attempts</li>
+                                <li>Test whether a frontier model improves</li>
+                            </ul>
+                        </div>
+
+                        <div class="entry-links">
+                            <a href="https://github.com/AlicanK-code/tetris-bench/blob/main/docs/results.md" target="_blank" rel="noopener">Full results ↗</a>
+                            <a href="https://github.com/AlicanK-code/tetris-bench" target="_blank" rel="noopener">Code ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- Entry 05: AI Evaluation Harness -->
+                    <article class="entry" id="e05">
+                        <div class="entry-head"><span class="no">Entry 05</span><span class="date">Oct 2026</span><span>Python · Claude API · statistics</span></div>
+                        <h2>AI Evaluation Harness</h2>
+                        <p class="q">When one model scores higher than another, is the difference real or just noise?</p>
+
+                        <p>
+                            Built a Python tool that runs models on test questions, grades their answers, and reports scores
+                            with 95% confidence ranges and paired comparisons. Then compared three Claude models on 110
+                            science and research questions.
+                        </p>
+
+                        <div class="result">
+                            <span class="label">Result</span>
+                            <p>The three models stayed <span class="hl">within 8 points of each other</span> on the easy, medium and hard tiers. Only on frontier questions did the gap open, to 16 points.</p>
+                        </div>
+
+                        <figure>
+                            <div class="figure-box">
+                                <div class="legend">
+                                    <span style="--c: var(--c1)">Haiku 5.5</span>
+                                    <span style="--c: var(--c2)">Sonnet 5.5</span>
+                                    <span style="--c: var(--c3)">Opus 5.5</span>
+                                </div>
+                                <svg class="chart" viewBox="0 0 560 280" role="img" aria-labelledby="fig2-cap">
+                                    <line class="grid" x1="56" x2="548" y1="30" y2="30"/>
+                                    <line class="grid" x1="56" x2="548" y1="82.5" y2="82.5"/>
+                                    <line class="grid" x1="56" x2="548" y1="135" y2="135"/>
+                                    <line class="grid" x1="56" x2="548" y1="187.5" y2="187.5"/>
+                                    <text x="46" y="34" text-anchor="end">100%</text>
+                                    <text x="46" y="86.5" text-anchor="end">75%</text>
+                                    <text x="46" y="139" text-anchor="end">50%</text>
+                                    <text x="46" y="191.5" text-anchor="end">25%</text>
+
+                                    <rect class="b1" x="77"  y="35.0"  width="26" height="205.0"/>
+                                    <rect class="b2" x="107" y="30"    width="26" height="210"/>
+                                    <rect class="b3" x="137" y="30"    width="26" height="210"/>
+
+                                    <rect class="b1" x="197" y="40.3"  width="26" height="199.7"/>
+                                    <rect class="b2" x="227" y="30"    width="26" height="210"/>
+                                    <rect class="b3" x="257" y="36.1"  width="26" height="203.9"/>
+
+                                    <rect class="b1" x="317" y="51"    width="26" height="189"/>
+                                    <rect class="b2" x="347" y="48.3"  width="26" height="191.7"/>
+                                    <rect class="b3" x="377" y="35.9"  width="26" height="204.1"/>
+
+                                    <rect class="b1" x="437" y="156"   width="26" height="84"/>
+                                    <rect class="b2" x="467" y="141.9" width="26" height="98.1"/>
+                                    <rect class="b3" x="497" y="123.2" width="26" height="116.8"/>
+                                    <text class="val" x="450" y="150" text-anchor="middle">40</text>
+                                    <text class="val" x="480" y="136" text-anchor="middle">47</text>
+                                    <text class="val" x="510" y="117" text-anchor="middle">56</text>
+
+                                    <!-- pen annotation over the frontier tier -->
+                                    <text class="hand" x="480" y="80" text-anchor="middle">gap opens here</text>
+                                    <path class="pen" d="M480 88 Q 484 98 480 106 M474 100 L480 107 L486 100"/>
+
+                                    <line class="zero" x1="56" x2="548" y1="240" y2="240"/>
+
+                                    <text x="120" y="262" text-anchor="middle">Easy</text>
+                                    <text x="240" y="262" text-anchor="middle">Medium</text>
+                                    <text x="360" y="262" text-anchor="middle">Hard</text>
+                                    <text x="480" y="262" text-anchor="middle">Frontier</text>
+                                </svg>
+                            </div>
+                            <figcaption id="fig2-cap">
+                                <b>Fig. 2.</b> Share of questions answered correctly, by difficulty tier.
+                            </figcaption>
+                        </figure>
+
+                        <ul class="obs">
+                            <li>API failures, cut-off answers and refusals are kept out of the score. Opus refused four PhD-level biology questions, which was enough to flip its ranking.</li>
+                            <li><span class="note">every model "wrong" every time? suspect the key, not the models</span>Caught two faulty answer keys in public benchmarks by flagging questions every model "failed" on every try.</li>
+                            <li>53 tests and an offline mock model run in GitHub Actions, so the pipeline is checked without an API key.</li>
+                        </ul>
+
+                        <div class="entry-links">
+                            <a href="eval-harness.html">How it works →</a>
+                            <a href="https://github.com/AlicanK-code/ai-eval-harness" target="_blank" rel="noopener">Code ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- Entry 04: Email-Analyser -->
+                    <article class="entry" id="e04">
+                        <div class="entry-head"><span class="no">Entry 04</span><span class="date">Oct 2026</span><span>Node.js · Express · Gmail API</span></div>
+                        <h2>Email-Analyser</h2>
+                        <p class="q">Who actually fills my inbox?</p>
+
+                        <p>
+                            A web app that signs in with Google OAuth2 using a read-only scope, scans recent inbox messages,
+                            and ranks sender domains by how many emails each one sent. The sign-in flow is protected with
+                            state validation, server-side sessions and per-request credentials. Scanning is fast because it
+                            fetches only message headers, in parallel batches.
+                        </p>
+
+                        <div class="todo">
+                            <span class="label">Next</span>
+                            <ul>
+                                <li>Charts of the top domains</li>
+                                <li>Date-range filter (e.g. last 30 days)</li>
+                                <li>Deploy a hosted demo</li>
+                            </ul>
+                        </div>
+
+                        <div class="entry-links">
+                            <a href="https://github.com/AlicanK-code/email-analyser" target="_blank" rel="noopener">Code ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- Entry 03: Daybreak -->
+                    <article class="entry" id="e03">
+                        <div class="entry-head"><span class="no">Entry 03</span><span class="date">Oct 2026</span><span>React · TypeScript · Supabase</span></div>
+                        <h2>Daybreak</h2>
+                        <p class="q">Can habit tracking feel like a game, and can I ship it properly?</p>
+
+                        <div class="result">
+                            <span class="label">Result</span>
+                            <p><span class="hl">Shipped and live:</span> an installable, offline-capable app with XP, levels, streaks and trophies, plus a demo mode that needs no account.</p>
+                        </div>
+
+                        <figure>
+                            <span class="note">try the demo, no sign-up needed</span>
+                            <a class="taped" href="https://daybreak-pearl.vercel.app" target="_blank" rel="noopener" aria-label="Open the Daybreak live demo">
+                                <img src="images/daybreak-today.png" alt="Daybreak's Today view: a level 9 XP bar, a daily progress ring and a list of habits with streaks and XP rewards" loading="lazy">
+                            </a>
+                            <figcaption><b>Fig. 3.</b> The Today view in demo mode. Ticking a habit updates the screen instantly and rolls back if the server rejects it.</figcaption>
+                        </figure>
+
+                        <ul class="obs">
+                            <li>A pure game engine derives all progress from completion history, so game rules can change without data migrations.</li>
+                            <li>Optimistic updates with automatic rollback (TanStack Query), behind one interface with two backends: Supabase and an offline demo.</li>
+                            <li>User data protected by PostgreSQL Row Level Security.</li>
+                            <li>124 unit tests (Vitest) and Playwright end-to-end tests run in CI on every push, with tagged releases.</li>
+                        </ul>
+
+                        <div class="entry-links">
+                            <a href="https://daybreak-pearl.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+                            <a href="https://github.com/AlicanK-code/daybreak" target="_blank" rel="noopener">Code ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- Entry 02: MyHealth -->
+                    <article class="entry short" id="e02">
+                        <div class="entry-head"><span class="no">Entry 02</span><span class="date">Jun 2025</span><span>Java · JavaFX · MySQL</span></div>
+                        <h2>MyHealth</h2>
+                        <p class="q">Can a simple app reduce missed healthcare appointments?</p>
+                        <p>
+                            My final-year dissertation, marked 70%. A Java desktop app with a JavaFX interface and a MySQL
+                            database, designed in Visual Paradigm and built with an Agile process.
+                        </p>
+                        <div class="entry-links">
+                            <a href="https://github.com/AlicanK-code/MyHealth-Dissertation" target="_blank" rel="noopener">Code ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- Entry 01: Healthcare viz -->
+                    <article class="entry short" id="e01">
+                        <div class="entry-head"><span class="no">Entry 01</span><span class="date">2024</span><span>Elm · Vega-Lite · ONS data</span></div>
+                        <h2>UK Healthcare Funding vs. Patient Satisfaction</h2>
+                        <p class="q">Did more regional health spending mean happier patients?</p>
+                        <p>
+                            Interactive maps and charts of Office for National Statistics data. Between 2019 and 2022,
+                            rising regional healthcare spending coincided with falling GP patient satisfaction, consistent
+                            with pandemic-related strain on the system.
+                        </p>
+                        <div class="entry-links">
+                            <a href="https://github.com/AlicanK-code/DataVisualisationModule-Project" target="_blank" rel="noopener">Code ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- Back matter: Experience -->
+                    <section class="back" id="experience">
+                        <span class="label">Back pages</span>
+                        <h2>Experience</h2>
+
+                        <div class="job">
+                            <p class="when">Feb 2026 – now · Remote</p>
+                            <h3>Member of Core Team</h3>
+                            <p class="org">Fleet AI, Inc.</p>
                             <ul>
                                 <li>Designed a large-scale benchmark dataset for evaluating frontier LLM agents on realistic, multi-step workflows.</li>
-                                <li>Built programmatically verifiable rubrics using LLM-as-a-judge and string-match verification, and debugged verifier logic for accurate grading.</li>
-                                <li>Led environment QA across technology (including SRE), healthcare, finance and legal domains, from build to production-ready.</li>
-                                <li>Reviewed hundreds of agent runs to identify strengths, failure modes and reasoning errors; co-led a data science project delivering 500 production-ready tasks.</li>
+                                <li>Built programmatically verifiable rubrics using LLM-as-a-judge and string-match verification, and debugged verifier logic.</li>
+                                <li>Led environment QA across technology (including SRE), healthcare, finance and legal domains.</li>
+                                <li>Reviewed hundreds of agent runs for failure modes and reasoning errors; co-led a project delivering 500 production-ready tasks.</li>
                                 <li>Managed two mentor groups (100 people) with 1:1 coaching for writers and QAs.</li>
                             </ul>
-                            <ul class="tags">
-                                <li>LLM evaluation</li><li>Benchmark design</li><li>Rubrics</li><li>RLHF</li><li>Mentoring</li>
-                            </ul>
                         </div>
-                    </li>
 
-                    <li class="timeline-item reveal">
-                        <div class="timeline-meta">
-                            <span class="date">Sep 2023 – Sep 2024</span>
-                            <span class="place">London, UK</span>
-                        </div>
-                        <div class="timeline-body">
-                            <h3>Business Information Analyst <span class="at">· West London NHS Trust</span></h3>
+                        <div class="job">
+                            <p class="when">Sep 2023 – Sep 2024 · London</p>
+                            <h3>Business Information Analyst</h3>
+                            <p class="org">West London NHS Trust</p>
                             <ul>
-                                <li>Produced statutory reports and engineered service pathways using MSSQL, Power BI, Tableau and Excel.</li>
-                                <li>Automated recurring data tasks with advanced pivot tables and VBA macros, improving accuracy.</li>
-                                <li>Built reports and dashboards from multiple data sources and presented findings to senior leadership.</li>
-                            </ul>
-                            <ul class="tags">
-                                <li>MSSQL</li><li>Power BI</li><li>Tableau</li><li>Excel / VBA</li>
+                                <li>Produced statutory reports and service pathways using MSSQL, Power BI, Tableau and Excel, automating recurring tasks with VBA.</li>
+                                <li>Built dashboards from multiple data sources and presented findings to senior leadership.</li>
                             </ul>
                         </div>
-                    </li>
 
-                    <li class="timeline-item reveal">
-                        <div class="timeline-meta">
-                            <span class="date">Jun 2022</span>
-                            <span class="place">Remote</span>
-                        </div>
-                        <div class="timeline-body">
-                            <h3>Virtual Internship <span class="at">· Bright Network</span></h3>
+                        <div class="job">
+                            <p class="when">2021 – 2025 · London</p>
+                            <h3>BSc Computer Science (Hons), 2:1</h3>
+                            <p class="org">City St George's, University of London</p>
                             <ul>
-                                <li>Analysed Amazon's delivery strategy for net-zero carbon emissions as part of a virtual insight programme.</li>
+                                <li>Top modules: Object-Oriented Analysis &amp; Design (83%), Programming in C++ (81.4%), Algorithms (77.6%).</li>
                             </ul>
                         </div>
-                    </li>
-                </ol>
-            </div>
-        </section>
+                    </section>
 
-        <!-- Projects -->
-        <section id="projects" class="section">
-            <div class="container">
-                <p class="section-label">03 · Projects</p>
-                <h2>Selected work</h2>
-                <p class="section-intro">A mix of shipped products, LLM benchmarks and evaluation tooling, a final-year dissertation and data visualisation work. Everything is on GitHub.</p>
+                    <!-- Back matter: Toolkit -->
+                    <section class="back" id="toolkit">
+                        <h2>Toolkit</h2>
+                        <dl class="skills">
+                            <div><dt>AI &amp; evaluation</dt><dd>LLM agent evaluation, benchmark &amp; dataset design, rubric design, LLM-as-a-judge, RLHF, multimodal annotation, prompt engineering, AI-assisted development (Claude Code)</dd></div>
+                            <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL, Java, C++, HTML/CSS</dd></div>
+                            <div><dt>Frameworks &amp; APIs</dt><dd>React, Node.js, Express, TanStack Query, Tailwind CSS, JavaFX, REST, OAuth2</dd></div>
+                            <div><dt>Data</dt><dd>PostgreSQL (Supabase), MySQL, MSSQL, Power BI, Tableau, Excel/VBA</dd></div>
+                            <div><dt>Testing &amp; tools</dt><dd>pytest, Vitest, Playwright, GitHub Actions, Git, Vercel, Linux, Maven</dd></div>
+                        </dl>
+                    </section>
 
-                <div class="projects">
-
-                    <article class="project project-featured reveal">
-                        <a class="project-media media-daybreak" href="https://daybreak-pearl.vercel.app" target="_blank" rel="noopener" aria-label="Open the Daybreak live demo">
-                            <img src="images/daybreak-today.png" alt="Daybreak's Today view: a level 9 XP bar, a daily progress ring and a list of habits with streaks and XP rewards" loading="lazy">
-                        </a>
-                        <div class="project-body">
-                            <div class="project-top">
-                                <span class="badge badge-accent">Featured · 2026</span>
-                                <span class="badge">Live</span>
-                            </div>
-                            <h3>Daybreak</h3>
-                            <p class="project-sub">Gamified habit tracker</p>
-                            <p>
-                                An installable, offline-capable PWA for tracking habits, with XP, levels, streaks,
-                                trophies and a no-account demo mode.
-                            </p>
-                            <ul class="highlights">
-                                <li>A pure game engine derives all progress from completion history, so rules change without data migrations.</li>
-                                <li>Optimistic UI with automatic rollback (TanStack Query) behind a repository interface for Supabase and an offline demo backend.</li>
-                                <li>User data secured with PostgreSQL Row Level Security.</li>
-                                <li>Vitest unit tests and Playwright end-to-end tests run in GitHub Actions on every push, with tagged releases.</li>
-                            </ul>
-                            <ul class="tags">
-                                <li>React</li><li>TypeScript</li><li>Supabase</li><li>TanStack Query</li><li>Tailwind</li><li>Playwright</li><li>Vercel</li>
-                            </ul>
-                            <div class="project-links">
-                                <a class="btn btn-primary btn-sm" href="https://daybreak-pearl.vercel.app" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
-                                <a class="btn btn-ghost btn-sm" href="https://github.com/AlicanK-code/daybreak" target="_blank" rel="noopener">Source code</a>
-                            </div>
+                    <!-- Contact -->
+                    <section class="contact" id="contact">
+                        <span class="label">Contact</span>
+                        <p class="big">I'm open to roles in AI evaluation and software engineering. The best way to reach me is <a href="mailto:alicank996@gmail.com">alicank996@gmail.com</a>.</p>
+                        <div class="links">
+                            <a href="https://github.com/AlicanK-code" target="_blank" rel="noopener">GitHub</a>
+                            <a href="https://linkedin.com/in/alican-kaplan-131208285" target="_blank" rel="noopener">LinkedIn</a>
                         </div>
-                    </article>
-
-                    <article class="project reveal">
-                        <a class="project-media media-tetris" href="https://github.com/AlicanK-code/tetris-bench" target="_blank" rel="noopener" aria-label="View tetris-bench on GitHub">
-                            <div class="tb-chart" aria-hidden="true">
-                                <p class="evals-title">Qwen3 · gain after six revisions</p>
-                                <div class="evals-legend"><span class="tb-key-gain">Median gain</span><span class="tb-key-band">Smallest detectable change</span></div>
-                                <div class="tb-plot">
-                                    <div class="tb-col" style="--g:-4.63; --d:10.88"><span class="tb-band"></span><span class="tb-stem"></span><span class="tb-dot"></span><span class="tb-val">−4.6</span></div>
-                                    <div class="tb-col" style="--g:2.51; --d:11.02"><span class="tb-band"></span><span class="tb-stem"></span><span class="tb-dot"></span><span class="tb-val">+2.5</span></div>
-                                    <div class="tb-col" style="--g:8.04; --d:10.95"><span class="tb-band"></span><span class="tb-stem"></span><span class="tb-dot"></span><span class="tb-val">+8.0</span></div>
-                                    <div class="tb-col" style="--g:7.37; --d:19.16"><span class="tb-band"></span><span class="tb-stem"></span><span class="tb-dot"></span><span class="tb-val">+7.4</span></div>
-                                </div>
-                                <div class="evals-labels"><span>4B</span><span>8B</span><span>14B</span><span>30B</span></div>
-                            </div>
-                        </a>
-                        <div class="project-body">
-                            <div class="project-top">
-                                <span class="badge">2026</span>
-                                <span class="badge">Benchmark</span>
-                            </div>
-                            <h3>tetris-bench</h3>
-                            <p class="project-sub">Do LLMs get better when they try again?</p>
-                            <p>
-                                A benchmark that measures whether a model improves at a task across repeated attempts, not
-                                just how well it does once. The model writes a Python scoring function that the engine
-                                applies to every legal move, so a full game costs one model call instead of thousands.
-                            </p>
-                            <ul class="highlights">
-                                <li>Scored on held-out piece sequences the model never sees, across independent revision chains, with each model's own run-to-run noise measured.</li>
-                                <li>Found no improvement beyond noise on any of four model sizes, and reported it as a bounded negative result: an 8B gain of 11 points per piece or more is ruled out.</li>
-                                <li>Model-written code runs behind a two-layer sandbox (an AST allowlist plus an isolated interpreter with per-call timeouts).</li>
-                                <li>796 tests, and all 229 generated functions are published, so every figure reproduces without a model.</li>
-                            </ul>
-                            <ul class="tags">
-                                <li>Python</li><li>pytest</li><li>Ollama</li><li>Qwen3</li><li>matplotlib</li><li>Statistics</li>
-                            </ul>
-                            <div class="project-links">
-                                <a class="btn btn-primary btn-sm" href="https://github.com/AlicanK-code/tetris-bench/blob/main/docs/results.md" target="_blank" rel="noopener">Read the results <span aria-hidden="true">↗</span></a>
-                                <a class="btn btn-ghost btn-sm" href="https://github.com/AlicanK-code/tetris-bench" target="_blank" rel="noopener">Source code</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project reveal">
-                        <a class="project-media media-evals" href="eval-harness.html" aria-label="Read how the AI evaluation harness works">
-                            <div class="evals-chart" aria-hidden="true">
-                                <p class="evals-title">Score by difficulty</p>
-                                <div class="evals-legend"><span class="ev-h">Haiku 5.5</span><span class="ev-s">Sonnet 5.5</span><span class="ev-o">Opus 5.5</span></div>
-                                <div class="evals-plot">
-                                    <div class="evals-group"><i class="ev-h" style="--v:97.6%"></i><i class="ev-s" style="--v:100%"></i><i class="ev-o" style="--v:100%"></i></div>
-                                    <div class="evals-group"><i class="ev-h" style="--v:95.1%"></i><i class="ev-s" style="--v:100%"></i><i class="ev-o" style="--v:97.1%"></i></div>
-                                    <div class="evals-group"><i class="ev-h" style="--v:90%"></i><i class="ev-s" style="--v:91.3%"></i><i class="ev-o" style="--v:97.2%"></i></div>
-                                    <div class="evals-group"><i class="ev-h" style="--v:40%"></i><i class="ev-s" style="--v:46.7%"></i><i class="ev-o" style="--v:55.6%"></i></div>
-                                </div>
-                                <div class="evals-labels"><span>Easy</span><span>Medium</span><span>Hard</span><span>Frontier</span></div>
-                            </div>
-                        </a>
-                        <div class="project-body">
-                            <div class="project-top">
-                                <span class="badge">2026</span>
-                                <span class="badge">Tested on Claude</span>
-                            </div>
-                            <h3>AI Evaluation Harness</h3>
-                            <p class="project-sub">Measuring whether a model really got better</p>
-                            <p>
-                                A Python tool that runs AI models on test questions, grades their answers and reports whether
-                                a difference between two models is real or just noise. I used it to compare three Claude
-                                models on 110 science and research questions.
-                            </p>
-                            <ul class="highlights">
-                                <li>Scores come with 95% confidence ranges and paired comparisons, so a 3-point gap isn't mistaken for a win.</li>
-                                <li>Keeps API failures, cut-off answers and refusals out of the score. Opus refused four PhD-level biology questions, enough to flip its ranking.</li>
-                                <li>Caught two faulty answer keys in public benchmarks by flagging questions every model "failed" on every try.</li>
-                                <li>53 tests and an offline mock model run in GitHub Actions, so the whole pipeline is checked without an API key.</li>
-                            </ul>
-                            <ul class="tags">
-                                <li>Python</li><li>Claude API</li><li>Hugging Face</li><li>Statistics</li><li>pytest</li><li>GitHub Actions</li>
-                            </ul>
-                            <div class="project-links">
-                                <a class="btn btn-primary btn-sm" href="eval-harness.html">How it works <span aria-hidden="true">→</span></a>
-                                <a class="btn btn-ghost btn-sm" href="https://github.com/AlicanK-code/ai-eval-harness" target="_blank" rel="noopener">Source code</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project reveal">
-                        <a class="project-media media-email" href="https://github.com/AlicanK-code/email-analyser" target="_blank" rel="noopener" aria-label="View Email-Analyser on GitHub">
-                            <img src="images/email-analyser.png" alt="Email-Analyser results table ranking inbox sender domains by email count" loading="lazy">
-                        </a>
-                        <div class="project-body">
-                            <div class="project-top">
-                                <span class="badge">2026</span>
-                                <span class="badge">In development</span>
-                            </div>
-                            <h3>Email-Analyser</h3>
-                            <p class="project-sub">Gmail sender analytics</p>
-                            <p>
-                                A web app that signs users in with Google OAuth2 (read-only scope) and ranks the sender
-                                domains filling their inbox.
-                            </p>
-                            <ul class="highlights">
-                                <li>Sign-in secured with OAuth state validation, server-side sessions and per-request credentials.</li>
-                                <li>Fast scanning by fetching only message headers in parallel batches.</li>
-                            </ul>
-                            <ul class="tags">
-                                <li>Node.js</li><li>Express</li><li>OAuth2</li><li>Gmail API</li>
-                            </ul>
-                            <div class="project-links">
-                                <a class="btn btn-ghost btn-sm" href="https://github.com/AlicanK-code/email-analyser" target="_blank" rel="noopener">Source code</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project reveal">
-                        <a class="project-media media-myhealth" href="https://github.com/AlicanK-code/MyHealth-Dissertation" target="_blank" rel="noopener" aria-label="View MyHealth on GitHub">
-                            <img src="images/appointmentSchedulingPageCalenderView.png" alt="MyHealth appointment scheduling screen with a date picker calendar" loading="lazy">
-                        </a>
-                        <div class="project-body">
-                            <div class="project-top">
-                                <span class="badge">2025</span>
-                                <span class="badge">Dissertation · 70%</span>
-                            </div>
-                            <h3>MyHealth</h3>
-                            <p class="project-sub">Health appointment management app</p>
-                            <p>
-                                A Java desktop application designed to reduce missed healthcare appointments, with a
-                                JavaFX interface backed by a MySQL database.
-                            </p>
-                            <ul class="highlights">
-                                <li>Designed in Visual Paradigm and delivered with an Agile methodology.</li>
-                                <li>Streamlines the appointment scheduling and management workflow end to end.</li>
-                            </ul>
-                            <ul class="tags">
-                                <li>Java</li><li>JavaFX</li><li>MySQL</li><li>JDBC</li><li>Maven</li>
-                            </ul>
-                            <div class="project-links">
-                                <a class="btn btn-ghost btn-sm" href="https://github.com/AlicanK-code/MyHealth-Dissertation" target="_blank" rel="noopener">Source code</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project reveal">
-                        <a class="project-media media-dataviz" href="https://github.com/AlicanK-code/DataVisualisationModule-Project" target="_blank" rel="noopener" aria-label="View the healthcare data visualisation project on GitHub">
-                            <img src="images/healthcareExpenditureGeoComparison.png" alt="Choropleth maps comparing regional healthcare expenditure in England and Wales, 2019-20 and 2021-22" loading="lazy">
-                        </a>
-                        <div class="project-body">
-                            <div class="project-top">
-                                <span class="badge">2024</span>
-                                <span class="badge">Data visualisation</span>
-                            </div>
-                            <h3>UK Healthcare Funding vs. Patient Satisfaction</h3>
-                            <p class="project-sub">A spatial and temporal analysis</p>
-                            <p>
-                                An interactive visualisation of Office for National Statistics data, loaded asynchronously
-                                with the Fetch API.
-                            </p>
-                            <ul class="highlights">
-                                <li>Choropleth maps and interactive bar charts show rising regional healthcare spending alongside declining GP patient satisfaction (2019–2022).</li>
-                            </ul>
-                            <ul class="tags">
-                                <li>Elm</li><li>Vega-Lite</li><li>JSON</li><li>ONS Open Data</li>
-                            </ul>
-                            <div class="project-links">
-                                <a class="btn btn-ghost btn-sm" href="https://github.com/AlicanK-code/DataVisualisationModule-Project" target="_blank" rel="noopener">Source code</a>
-                            </div>
-                        </div>
-                    </article>
+                    </section>
 
                 </div>
             </div>
-        </section>
-
-        <!-- Skills -->
-        <section id="skills" class="section">
-            <div class="container">
-                <p class="section-label">04 · Skills</p>
-                <h2>Toolkit</h2>
-
-                <div class="skills-grid">
-                    <div class="skill-card reveal">
-                        <h3>AI &amp; Evaluation</h3>
-                        <ul class="tags">
-                            <li>LLM agent evaluation</li><li>Benchmark &amp; dataset design</li><li>Rubric design</li>
-                            <li>LLM-as-a-judge</li><li>RLHF</li><li>Multimodal annotation</li><li>Prompt engineering</li><li>AI-assisted development (Claude Code)</li>
-                        </ul>
-                    </div>
-                    <div class="skill-card reveal">
-                        <h3>Languages</h3>
-                        <ul class="tags">
-                            <li>TypeScript</li><li>JavaScript</li><li>Python</li><li>SQL</li><li>Java</li><li>C++</li><li>HTML / CSS</li>
-                        </ul>
-                    </div>
-                    <div class="skill-card reveal">
-                        <h3>Frameworks &amp; APIs</h3>
-                        <ul class="tags">
-                            <li>React</li><li>Node.js</li><li>Express</li><li>TanStack Query</li><li>Tailwind CSS</li>
-                            <li>JavaFX</li><li>REST APIs</li><li>OAuth2</li>
-                        </ul>
-                    </div>
-                    <div class="skill-card reveal">
-                        <h3>Data &amp; Databases</h3>
-                        <ul class="tags">
-                            <li>PostgreSQL (Supabase)</li><li>MySQL</li><li>MSSQL</li><li>Power BI</li><li>Tableau</li><li>Excel / VBA</li>
-                        </ul>
-                    </div>
-                    <div class="skill-card reveal">
-                        <h3>Testing &amp; Tools</h3>
-                        <ul class="tags">
-                            <li>pytest</li><li>Vitest</li><li>Playwright</li><li>GitHub Actions</li><li>Git</li><li>Vercel</li><li>Linux</li><li>Maven</li>
-                        </ul>
-                    </div>
-                    <div class="skill-card reveal">
-                        <h3>Education</h3>
-                        <p class="edu"><strong>BSc Computer Science (Hons), 2:1</strong><br>City St George's, University of London · 2021–2025</p>
-                        <p class="edu-modules">Top modules: OO Analysis &amp; Design (83%), C++ (81.4%), Algorithms (77.6%)</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="section contact">
-            <div class="container contact-inner reveal">
-                <p class="section-label">05 · Contact</p>
-                <h2>Let's work together.</h2>
-                <p class="section-intro">I'm open to roles in software engineering and AI evaluation. The quickest way to reach me is by email.</p>
-                <div class="hero-actions center">
-                    <a href="mailto:alicank996@gmail.com" class="btn btn-primary">Email me</a>
-                    <a href="https://linkedin.com/in/alican-kaplan-131208285" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
-                    <a href="https://github.com/AlicanK-code" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </div>
-        </section>
+        </div>
 
     </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <p>© <span id="year">2026</span> Alican Kaplan · London, UK</p>
+    <footer>
+        <div class="wrap">
+            <span>© <span id="year">2026</span> Alican Kaplan</span>
             <a href="#top">Back to top ↑</a>
         </div>
     </footer>
+    </div>
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Fade sections in as they scroll into view
-        const revealEls = document.querySelectorAll('.reveal');
+        // Theme toggle: flips between light and dark and remembers the choice
+        document.querySelector('.theme-toggle').addEventListener('click', () => {
+            const root = document.documentElement;
+            const current = root.dataset.theme ||
+                (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            const next = current === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = next;
+            try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+
+        // Bold the index entry for the part of the journal in view
+        const indexLinks = document.querySelectorAll('.index a');
+        const targets = [...indexLinks].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
         if ('IntersectionObserver' in window) {
-            const io = new IntersectionObserver((entries) => {
+            const spy = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        io.unobserve(entry.target);
+                        indexLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
                     }
                 });
-            }, { threshold: 0.12 });
-            revealEls.forEach((el) => io.observe(el));
-        } else {
-            revealEls.forEach((el) => el.classList.add('is-visible'));
+            }, { rootMargin: '-35% 0px -60% 0px' });
+            targets.forEach((t) => spy.observe(t));
         }
-
-        // Highlight the nav link for the section in view
-        const navLinks = document.querySelectorAll('.nav-links a');
-        const sections = [...navLinks].map((a) => document.querySelector(a.getAttribute('href')));
-        const spy = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
-                }
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        sections.forEach((s) => s && spy.observe(s));
-
-        // Add a border to the header once the page is scrolled
-        const header = document.querySelector('.site-header');
-        const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
     </script>
 </body>
 </html>
