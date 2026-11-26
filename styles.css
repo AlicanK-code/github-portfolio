@@ -715,6 +715,94 @@ strong {
     color: var(--text-muted);
 }
 
+/* tetris-bench: each model's median gain against the smallest change its sample could detect.
+   The plot spans -20 to +20 points per piece, so 1 point = 2.5% of its height. */
+.media-tetris {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    background: radial-gradient(circle at 75% 15%, #12283a, #0d0f16 70%);
+    text-decoration: none;
+}
+
+.tb-chart {
+    width: 100%;
+    max-width: 440px;
+    display: grid;
+    gap: 14px;
+    transition: transform 0.5s ease;
+}
+
+.media-tetris:hover .tb-chart {
+    transform: scale(1.03);
+}
+
+.tb-key-gain { --c: var(--accent); }
+.tb-key-band { --c: rgba(255, 255, 255, 0.14); }
+
+.tb-plot {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    height: 190px;
+}
+
+.tb-plot::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: 1px solid var(--border-strong);
+}
+
+.tb-col {
+    position: relative;
+    height: 100%;
+}
+
+.tb-col > span {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tb-band {
+    width: 70%;
+    top: calc(50% - var(--d) * 2.5%);
+    height: calc(var(--d) * 5%);
+    background: rgba(255, 255, 255, 0.07);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 3px;
+}
+
+.tb-stem {
+    width: 2px;
+    bottom: calc(50% + min(0, var(--g)) * 2.5%);
+    height: calc(max(var(--g), -1 * var(--g)) * 2.5%);
+    background: var(--accent);
+}
+
+.tb-dot {
+    width: 11px;
+    height: 11px;
+    bottom: calc(50% + var(--g) * 2.5% - 5.5px);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(245, 163, 92, 0.18);
+}
+
+/* Value label sits just right of its dot, clear of the band's edges */
+.tb-col > .tb-val {
+    left: calc(50% + 11px);
+    bottom: calc(50% + var(--g) * 2.5% - 6px);
+    transform: none;
+    font: 500 11.5px/1 var(--mono);
+    color: var(--text);
+    white-space: nowrap;
+}
+
 .media-dataviz img {
     object-fit: contain;
     object-position: center top;
