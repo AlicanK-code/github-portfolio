@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alican Kaplan | Portfolio</title>
+    <meta name="description" content="Alican Kaplan: AI evaluation and software engineering. Benchmarks, evaluation tooling and shipped web apps, each linked to its code and data.">
+    <meta name="theme-color" content="#bda887">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Alican Kaplan | Portfolio">
+    <meta property="og:description" content="AI evaluation &amp; software engineering: LLM benchmarks, evaluation tools and shipped, tested web apps.">
+    <meta property="og:url" content="https://alicank-code.github.io/github-portfolio/">
+    <meta property="og:image" content="https://alicank-code.github.io/github-portfolio/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="627">
+    <meta property="og:image:alt" content="Alican Kaplan: AI evaluation and software engineering. A notebook page with a quill and inkwell.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%237a4428'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23d7b26b'>AK</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Caveat:wght@500;600&family=Allura&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        // Before first paint: drop the no-js flag and apply any saved theme.
+        document.documentElement.classList.remove('no-js');
+        try {
+            const t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="book-v3.0.css?v=2026-12-20.5">
+</head>
+<body>
+
+<div class="desk" aria-hidden="true"></div>
+
+<button class="sound-toggle" type="button" aria-pressed="true" aria-label="Page-turn sound">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5h3.3L12 5.6v12.8L7.3 14.5H4z"/>
+        <path class="wave" d="M15.4 9.4a3.8 3.8 0 0 1 0 5.2"/>
+        <path class="wave" d="M18 7a7.3 7.3 0 0 1 0 10"/>
+        <path class="slash" d="M4 3.6 20.4 20.4"/>
+    </svg>
+</button>
+
+<button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+
+<main class="stage" id="top">
+    <div class="book-area is-closed-area">
+
+        <div class="book is-closed" id="book">
+            <div class="board board-left" aria-hidden="true"></div>
+            <div class="board board-right" aria-hidden="true"></div>
+            <div class="edges edges-left" aria-hidden="true"></div>
+            <div class="edges edges-right" aria-hidden="true"></div>
+            <button class="ribbon" type="button" data-goto="0" aria-label="Back to the contents" title="Contents"><span class="ribbon-label">Contents</span></button>
+
+            <div class="pages">
+                <div class="leaf leaf-left"><div class="slot"></div></div>
+                <div class="leaf leaf-right"><div class="slot"></div></div>
+            </div>
+
+            <div class="gutter" aria-hidden="true"></div>
+
+            <!-- the sheet that turns -->
+            <div class="flip" id="flip" aria-hidden="true">
+                <div class="face front"><div class="slot"></div></div>
+                <div class="face back"><div class="slot"></div></div>
+            </div>
+
+            <!-- front board; swings open on load -->
+            <div class="cover" id="cover">
+                <div class="cover-face front">
+                    <span class="cover-rule" aria-hidden="true"></span>
+                    <span class="cover-spine" aria-hidden="true"></span>
+                    <svg class="quill-art" viewBox="0 0 220 262" aria-hidden="true">
+                        <path class="feather" d="M134 116 C118 96 122 70 140 56 C158 42 178 26 196 14 C196 34 188 70 174 90 C164 104 150 114 138 118 Z"/>
+                        <g class="barbs">
+                            <path d="M136 113 l-10 -3"/><path d="M145 98 l-15 -6"/><path d="M155 82 l-16 -7"/>
+                            <path d="M164 67 l-14 -7"/><path d="M173 52 l-11 -6"/><path d="M182 37 l-7 -4"/>
+                            <path d="M128 128 q-8 -2 -12 -9"/><path d="M127 132 q6 3 13 1"/><path d="M124 136 q-7 0 -11 -5"/>
+                            <path d="M145 98 l10 3"/><path d="M155 82 l12 2"/><path d="M164 67 l11 1"/><path d="M173 52 l9 0"/>
+                        </g>
+                        <path class="shaft" d="M196 14 L104 166"/>
+                        <rect class="bottle" x="84" y="148" width="52" height="9" rx="4"/>
+                        <rect class="bottle" x="91" y="155" width="38" height="14" rx="2"/>
+                        <path class="bottle" d="M58 196 Q58 170 84 168 L136 168 Q162 170 162 196 L162 236 Q162 248 150 248 L70 248 Q58 248 58 236 Z"/>
+                        <path class="shine" d="M70 204 Q70 186 86 181"/>
+                        <rect class="tag" x="82" y="204" width="56" height="26" rx="2"/>
+                        <text class="tag-text" x="110" y="223" text-anchor="middle">ink</text>
+                        <ellipse class="bottle" cx="182" cy="251" rx="15" ry="4"/>
+                        <circle class="bottle" cx="173" cy="238" r="3"/>
+                        <circle class="bottle" cx="192" cy="241" r="2"/>
+                        <circle class="bottle" cx="44" cy="246" r="2.5"/>
+                    </svg>
+                    <p class="cover-title">Alican Kaplan</p>
+                    <p class="cover-sub">AI evaluation &amp; software engineering</p>
+                    <span class="cover-stamp">Notes &amp; findings · 2024–2026</span>
+                    <span class="cover-hint" aria-hidden="true">opening…</span>
+                </div>
+                <div class="cover-face back" aria-hidden="true"></div>
+                <button class="cover-button" type="button" id="open-now" aria-label="Open the book">
+                    <span class="sr-only">Open the book</span>
+                </button>
+            </div>
+        </div>
+
+        <button class="turn turn-prev" type="button" aria-label="Previous pages">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H6.5"/><path d="M11 6.5 5.5 12l5.5 5.5"/>
+            </svg>
+        </button>
+        <button class="turn turn-next" type="button" aria-label="Next pages">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h12.5"/><path d="M13 6.5 18.5 12 13 17.5"/>
+            </svg>
+        </button>
+    <!-- The quill on the desk.
+         The feather is generated, not hand-drawn: a Bezier is the shaft, the
+         vane is that curve offset along its normal, and the barbs are struck
+         off it at an angle toward the tip. -->
+    <svg class="desk-quill qv2" viewBox="0 0 220 620" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="q2-edge" x="-30%" y="-12%" width="160%" height="124%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.026 0.042" numOctaves="3" seed="17" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="q2-soft" x="-60%" y="-120%" width="220%" height="340%">
+                <feGaussianBlur stdDeviation="10"/>
+            </filter>
+            <linearGradient id="q2-plume" x1="0.85" y1="0.02" x2="0.1" y2="0.95">
+                <stop class="s1" offset="0" stop-color="#d0a974"/>
+                <stop class="s2" offset="0.45" stop-color="#96693a"/>
+                <stop class="s3" offset="1" stop-color="#593819"/>
+            </linearGradient>
+            <linearGradient id="q2-glass" x1="0" y1="0" x2="0.3" y2="1">
+                <stop class="g1" offset="0" stop-color="#5d8b89"/>
+                <stop class="g2" offset="0.5" stop-color="#2f6165"/>
+                <stop class="g3" offset="1" stop-color="#14373b"/>
+            </linearGradient>
+            <linearGradient id="q2-facet" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0.24"/>
+                <stop offset="0.2" stop-color="#ffffff" stop-opacity="0.03"/>
+                <stop offset="0.4" stop-color="#00181a" stop-opacity="0.16"/>
+                <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.11"/>
+                <stop offset="0.83" stop-color="#00181a" stop-opacity="0.19"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+            </linearGradient>
+            <clipPath id="q2-pool">
+                <ellipse cx="100" cy="600" rx="45" ry="11.5"/>
+            </clipPath>
+            <clipPath id="q2-bottle">
+                <path d="M58 470 L74 446 L148 446 L164 470 L166 558 L152 582 L70 582 L56 558 Z"/>
+            </clipPath>
+        </defs>
+
+        <ellipse class="q-shade" cx="112" cy="590" rx="80" ry="15" filter="url(#q2-soft)"/>
+        <path class="q-glass" d="M58 470 L74 446 L148 446 L164 470 L166 558 L152 582 L70 582 L56 558 Z"/>
+        <g clip-path="url(#q2-bottle)">
+            <path class="q-ink" d="M52 488 L170 488 L170 592 L52 592 Z"/>
+            <rect x="52" y="440" width="120" height="152" fill="url(#q2-facet)"/>
+        </g>
+        <path class="q-rim" d="M58 470 L74 446 L148 446 L164 470 Z"/>
+        <path class="q-meniscus" d="M60 488 L162 488"/>
+        <path class="q-glint" d="M70 482 C63 512 63 544 72 568"/>
+        <path class="q-brass" d="M82 416 L140 416 L143 446 L79 446 Z"/>
+        <rect class="q-brass-2" x="84" y="399" width="54" height="18" rx="4"/>
+        <path class="q-brass-line" d="M81 431 L141 431"/>
+        <ellipse class="q-mouth" cx="111" cy="399" rx="27" ry="8"/>
+
+        <g filter="url(#q2-edge)">
+            <path class="q-bleed" d="M198.0 18.0 L187.2 6.9 L180.4 5.8 L174.1 6.4 L168.1 8.2 L162.4 10.8 L157.0 13.9 L151.8 17.7 L146.9 21.8 L142.2 26.4 L137.7 31.3 L133.4 36.6 L129.4 42.1 L125.5 48.0 L121.8 54.1 L118.3 60.5 L115.0 67.1 L111.8 74.0 L108.8 81.1 L105.9 88.4 L103.2 95.9 L100.7 103.7 L98.3 111.6 L96.1 119.7 L94.0 128.0 L92.1 136.4 L90.3 145.1 L88.7 153.9 L87.2 162.8 L86.0 171.9 L84.9 181.2 L83.9 190.6 L83.2 200.1 L82.6 209.7 L82.2 219.4 L82.0 229.3 L82.0 239.2 L82.2 249.3 L82.7 259.4 L83.4 269.6 L84.4 279.9 L85.7 290.3 L87.5 300.6 L89.7 311.1 L92.5 321.5 L96.5 331.9 L106.8 342.3 L106.8 342.3 L121.6 331.9 L127.6 321.9 L132.3 312.0 L136.2 302.3 L139.7 292.7 L142.9 283.2 L145.9 273.9 L148.7 264.7 L151.5 255.6 L154.1 246.7 L156.7 237.9 L159.2 229.2 L161.6 220.7 L164.0 212.3 L166.4 204.1 L168.8 196.1 L171.1 188.2 L173.4 180.5 L175.7 173.0 L177.9 165.6 L180.1 158.5 L182.3 151.5 L184.5 144.7 L186.6 138.1 L188.7 131.8 L190.7 125.6 L192.7 119.7 L194.6 114.0 L196.5 108.5 L198.2 103.2 L199.9 98.2 L201.5 93.4 L203.0 88.8 L204.4 84.4 L205.6 80.3 L206.7 76.3 L207.6 72.5 L208.3 68.9 L208.8 65.4 L209.0 61.9 L209.0 58.4 L208.7 54.6 L208.1 50.5 L207.0 45.5 L205.3 38.8 L198.0 18.0 Z" transform="translate(-5 4)" fill="url(#q2-plume)"/>
+            <path class="q-plume" d="M198.0 18.0 L187.2 6.9 L180.4 5.8 L174.1 6.4 L168.1 8.2 L162.4 10.8 L157.0 13.9 L151.8 17.7 L146.9 21.8 L142.2 26.4 L137.7 31.3 L133.4 36.6 L129.4 42.1 L125.5 48.0 L121.8 54.1 L118.3 60.5 L115.0 67.1 L111.8 74.0 L108.8 81.1 L105.9 88.4 L103.2 95.9 L100.7 103.7 L98.3 111.6 L96.1 119.7 L94.0 128.0 L92.1 136.4 L90.3 145.1 L88.7 153.9 L87.2 162.8 L86.0 171.9 L84.9 181.2 L83.9 190.6 L83.2 200.1 L82.6 209.7 L82.2 219.4 L82.0 229.3 L82.0 239.2 L82.2 249.3 L82.7 259.4 L83.4 269.6 L84.4 279.9 L85.7 290.3 L87.5 300.6 L89.7 311.1 L92.5 321.5 L96.5 331.9 L106.8 342.3 L106.8 342.3 L121.6 331.9 L127.6 321.9 L132.3 312.0 L136.2 302.3 L139.7 292.7 L142.9 283.2 L145.9 273.9 L148.7 264.7 L151.5 255.6 L154.1 246.7 L156.7 237.9 L159.2 229.2 L161.6 220.7 L164.0 212.3 L166.4 204.1 L168.8 196.1 L171.1 188.2 L173.4 180.5 L175.7 173.0 L177.9 165.6 L180.1 158.5 L182.3 151.5 L184.5 144.7 L186.6 138.1 L188.7 131.8 L190.7 125.6 L192.7 119.7 L194.6 114.0 L196.5 108.5 L198.2 103.2 L199.9 98.2 L201.5 93.4 L203.0 88.8 L204.4 84.4 L205.6 80.3 L206.7 76.3 L207.6 72.5 L208.3 68.9 L208.8 65.4 L209.0 61.9 L209.0 58.4 L208.7 54.6 L208.1 50.5 L207.0 45.5 L205.3 38.8 L198.0 18.0 Z" fill="url(#q2-plume)"/>
+        </g>
+        <path class="q-barbs" d="M184.4 27.1 L178.7 0.8 M184.4 27.1 L221.6 40.5 M173.4 38.8 L160.9 8.3 M173.4 38.8 L221.2 47.0 M162.9 53.9 L144.7 22.1 M162.9 53.9 L216.7 56.1 M153.0 72.1 L130.6 40.5 M153.0 72.1 L210.0 68.9 M143.9 93.3 L118.3 62.6 M143.9 93.3 L202.1 85.3 M135.7 117.0 L108.0 87.9 M135.7 117.0 L193.5 105.2 M128.3 143.2 L99.4 116.1 M128.3 143.2 L184.5 128.4 M121.8 171.5 L92.8 146.7 M121.8 171.5 L175.3 154.6 M116.4 201.6 L88.1 179.6 M116.4 201.6 L166.0 183.5 M112.1 233.5 L85.6 214.6 M112.1 233.5 L156.4 215.2 M109.0 266.7 L85.6 251.4 M109.0 266.7 L146.4 249.4 M107.2 301.1 L88.9 290.1 M107.2 301.1 L135.0 286.9"/>
+        <path class="q-rachis" d="M198 18 C138 46 94 224 110 408"/>
+        <path class="q-lip" d="M84 399 A27 8 0 0 0 138 399 Z"/>
+
+        <!-- Ink gathers at the mouth, falls, and rings the pool below. -->
+        <ellipse class="q-pool" cx="100" cy="600" rx="45" ry="11.5"/>
+        <ellipse class="q-pool-sheen" cx="85" cy="596" rx="16" ry="3.6"/>
+        <g clip-path="url(#q2-pool)">
+            <g class="q-ring q-ring-1"><ellipse cx="100" cy="600" rx="9" ry="2.6"/></g>
+            <g class="q-ring q-ring-2"><ellipse cx="100" cy="600" rx="9" ry="2.6"/></g>
+            <g class="q-ring q-ring-3"><ellipse cx="100" cy="600" rx="9" ry="2.6"/></g>
+        </g>
+        <g class="q-drop">
+            <path d="M100 404 C102.8 408.4 105 411.4 105 414 A5 5 0 0 1 95 414 C95 411.4 97.2 408.4 100 404 Z"/>
+        </g>
+    </svg>
+    </div>
+
+    <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+</main>
+
+<!-- ======================================================================
+     The pages. JavaScript moves these into the open spread; without it they
+     simply read top to bottom.
+     ====================================================================== -->
+<div class="store" id="page-store">
+
+    <!-- 1 -->
+    <section class="page title-page" id="p1">
+        <div class="page-head"><span class="kicker">Title page</span><span class="stamp-sm">2024–2026</span></div>
+        <div class="page-body" tabindex="-1">
+            <span class="stamp">Notes &amp; findings · 2024–2026</span>
+            <p class="role">AI evaluation &amp; software engineering</p>
+            <p class="lede">
+                On the core team at <a href="https://fleetai.com" target="_blank" rel="noopener">Fleet AI</a>,
+                I design benchmark datasets and verifiable rubrics for frontier LLM agents, and review their
+                runs to find where they fail. Before that, NHS data analysis. BSc Computer Science, City
+                St George's, University of London.
+            </p>
+            <p class="lede-2">
+                In my own time I build evaluation tools and ship web apps with tests that run in CI. The
+                entries here are that work, including the ones where the answer turned out to be no.
+            </p>
+            <span class="note">every entry links to its code &amp; data</span>
+            <p class="seeking">Open to roles in AI evaluation and software engineering.</p>
+            <h1 class="signature">Alican Kaplan</h1>
+            <div class="links">
+                <a href="https://github.com/AlicanK-code" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://linkedin.com/in/alican-kaplan-131208285" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:alicank996@gmail.com">alicank996@gmail.com</a>
+            </div>
+        </div>
+        <span class="folio">1</span>
+    </section>
+
+    <!-- 2 -->
+    <section class="page" id="p2" data-anchor="entries">
+        <div class="page-head"><span class="kicker">Contents</span><span class="stamp-sm">i–xii</span></div>
+        <div class="page-body" tabindex="-1">
+            <h2>Contents</h2>
+            <span class="note">newest first</span>
+            <ol class="toc">
+                <li><button type="button" data-goto="1"><span class="num">06</span><span class="ttl">tetris-bench</span><span class="when">Nov 2026</span></button></li>
+                <li><button type="button" data-goto="1"><span class="num">05</span><span class="ttl">AI Evaluation Harness</span><span class="when">Oct 2026</span></button></li>
+                <li><button type="button" data-goto="2"><span class="num">04</span><span class="ttl">Email-Analyser</span><span class="when">Oct 2026</span></button></li>
+                <li><button type="button" data-goto="2"><span class="num">03</span><span class="ttl">Daybreak</span><span class="when">Oct 2026</span></button></li>
+                <li><button type="button" data-goto="3"><span class="num">02</span><span class="ttl">MyHealth</span><span class="when">Jun 2025</span></button></li>
+                <li><button type="button" data-goto="3"><span class="num">01</span><span class="ttl">Healthcare funding viz</span><span class="when">2024</span></button></li>
+            </ol>
+            <span class="label">Back pages</span>
+            <ol class="toc">
+                <li><button type="button" data-goto="4"><span class="ttl">Experience</span><span class="when">p. 9</span></button></li>
+                <li><button type="button" data-goto="5"><span class="ttl">Toolkit</span><span class="when">p. 11</span></button></li>
+                <li><button type="button" data-goto="5"><span class="ttl">Contact</span><span class="when">p. 12</span></button></li>
+            </ol>
+            <p class="toc-note">turn with the corner arrows, or ← →</p>
+        </div>
+        <span class="folio">2</span>
+    </section>
+
+    <!-- 3 -->
+    <section class="page" id="p3" data-anchor="e06">
+        <div class="page-head"><span class="kicker">Entry 06 · tetris-bench</span><span class="stamp-sm">Nov 2026</span></div>
+        <div class="page-body" tabindex="-1">
+            <div class="entry-head"><span class="no">Entry 06</span><span class="date">Nov 2026</span><span>Python · pytest · Ollama</span></div>
+            <h2>tetris-bench</h2>
+            <p class="q">Do LLMs get better at a task when they're allowed to try again?</p>
+
+            <p>
+                Set-up: the model never picks a move. Once per attempt it writes a Python scoring function. The
+                engine scores every legal move with it and plays the best one, so a full game costs one model call
+                instead of thousands. After each game the model sees how it did and revises its function. Six
+                attempts make a chain, and each model runs several independent chains.
+            </p>
+
+            <div class="result">
+                <span class="label">Result</span>
+                <p><span class="hl">No model improved beyond its own noise.</span> Across four Qwen3 sizes, every median gain sits inside the smallest change its sample could detect. An 8B gain of 11+ points per piece is ruled out.</p>
+            </div>
+
+            <figure>
+                <span class="note">30B has the widest band: its runs are the noisiest (σ 16.8)</span>
+                <div class="figure-box">
+                    <div class="legend">
+                        <span class="l-gain" style="--c: var(--accent)">Median gain per chain</span>
+                        <span class="l-band">Smallest change the sample could detect</span>
+                    </div>
+                    <svg class="chart" viewBox="0 0 560 290" role="img" aria-labelledby="fig1-cap">
+                        <line class="grid" x1="56" x2="548" y1="30" y2="30"/>
+                        <line class="grid" x1="56" x2="548" y1="85" y2="85"/>
+                        <line class="grid" x1="56" x2="548" y1="195" y2="195"/>
+                        <line class="grid" x1="56" x2="548" y1="250" y2="250"/>
+                        <text x="46" y="34" text-anchor="end">+20</text>
+                        <text x="46" y="89" text-anchor="end">+10</text>
+                        <text x="46" y="144" text-anchor="end">0</text>
+                        <text x="46" y="199" text-anchor="end">−10</text>
+                        <text x="46" y="254" text-anchor="end">−20</text>
+
+                        <rect class="band" x="99"  y="80.2" width="60" height="119.7"/>
+                        <rect class="band" x="216" y="79.4" width="60" height="121.2"/>
+                        <rect class="band" x="334" y="79.8" width="60" height="120.4"/>
+                        <rect class="band" x="451" y="34.6" width="60" height="210.8"/>
+                        <g class="band-edge">
+                            <line x1="99"  x2="159" y1="80.2"  y2="80.2"/><line x1="99"  x2="159" y1="199.8" y2="199.8"/>
+                            <line x1="216" x2="276" y1="79.4"  y2="79.4"/><line x1="216" x2="276" y1="200.6" y2="200.6"/>
+                            <line x1="334" x2="394" y1="79.8"  y2="79.8"/><line x1="334" x2="394" y1="200.2" y2="200.2"/>
+                            <line x1="451" x2="511" y1="34.6"  y2="34.6"/><line x1="451" x2="511" y1="245.4" y2="245.4"/>
+                        </g>
+
+                        <line class="zero" x1="56" x2="548" y1="140" y2="140"/>
+
+                        <line class="stem" x1="129" x2="129" y1="140" y2="165.5"/><circle class="dot" cx="129" cy="165.5" r="6"/>
+                        <text class="val" x="141" y="169">−4.63</text>
+                        <line class="stem" x1="246" x2="246" y1="140" y2="126.2"/><circle class="dot" cx="246" cy="126.2" r="6"/>
+                        <text class="val" x="258" y="130">+2.51</text>
+                        <line class="stem" x1="364" x2="364" y1="140" y2="95.8"/><circle class="dot" cx="364" cy="95.8" r="6"/>
+                        <text class="val" x="376" y="100">+8.04</text>
+                        <line class="stem" x1="481" x2="481" y1="140" y2="99.5"/><circle class="dot" cx="481" cy="99.5" r="6"/>
+                        <text class="val" x="493" y="103">+7.37</text>
+
+                        <text class="hand" x="196" y="236">all four stay in their bands</text>
+
+                        <text x="129" y="274" text-anchor="middle">4B</text>
+                        <text x="246" y="274" text-anchor="middle">8B</text>
+                        <text x="364" y="274" text-anchor="middle">14B</text>
+                        <text x="481" y="274" text-anchor="middle">30B</text>
+                    </svg>
+                </div>
+                <figcaption id="fig1-cap">
+                    <b>Fig. 1.</b> Median change in points per piece from first to sixth attempt, per Qwen3 model,
+                    on held-out piece sequences the model never saw. No gain is distinguishable from the model's
+                    own run-to-run noise.
+                </figcaption>
+            </figure>
+
+            <span class="note">lesson: replay the wins too</span>
+            <p>
+                One surprise. The best function scored 50.19 points per piece, above a hand-written heuristic
+                (43.3). My first read: <del>the model learned to reweight its own terms.</del> A replay showed
+                it had actually repaired two dead terms. Its new weights alone were worth −3.90.
+            </p>
+
+            <ul class="obs">
+                <li>Independent chains with no "best so far" selection, so a rising median can't come from picking winners.</li>
+                <li>Model-written code runs behind a two-layer sandbox: an AST allowlist plus an isolated interpreter with per-call timeouts.</li>
+                <li>796 tests. All 229 generated functions are published, so every figure reproduces without a model.</li>
+            </ul>
+
+            <div class="todo">
+                <span class="label">Next</span>
+                <ul>
+                    <li>Run the history arm, where the model sees all its past attempts</li>
+                    <li>Test whether a frontier model improves</li>
+                </ul>
+            </div>
+
+            <div class="entry-links">
+                <a href="https://github.com/AlicanK-code/tetris-bench/blob/main/docs/results.md" target="_blank" rel="noopener">Full results ↗</a>
+                <a href="https://github.com/AlicanK-code/tetris-bench" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+        </div>
+        <span class="folio">3</span>
+    </section>
+
+    <!-- 4 -->
+    <section class="page" id="p4" data-anchor="e05">
+        <div class="page-head"><span class="kicker">Entry 05 · AI Evaluation Harness</span><span class="stamp-sm">Oct 2026</span></div>
+        <div class="page-body" tabindex="-1">
+            <div class="entry-head"><span class="no">Entry 05</span><span class="date">Oct 2026</span><span>Python · Claude API · statistics</span></div>
+            <h2>AI Evaluation Harness</h2>
+            <p class="q">When one model scores higher than another, is the difference real or just noise?</p>
+
+            <p>
+                Built a Python tool that runs models on test questions, grades their answers, and reports scores
+                with 95% confidence ranges and paired comparisons. Then compared three Claude models on 110
+                science and research questions.
+            </p>
+
+            <div class="result">
+                <span class="label">Result</span>
+                <p>The three models stayed <span class="hl">within 8 points of each other</span> on the easy, medium and hard tiers. Only on frontier questions did the gap open, to 16 points.</p>
+            </div>
+
+            <figure>
+                <div class="figure-box">
+                    <div class="legend">
+                        <span style="--c: var(--c1)">Haiku 5.5</span>
+                        <span style="--c: var(--c2)">Sonnet 5.5</span>
+                        <span style="--c: var(--c3)">Opus 5.5</span>
+                    </div>
+                    <svg class="chart" viewBox="0 0 560 280" role="img" aria-labelledby="fig2-cap">
+                        <line class="grid" x1="56" x2="548" y1="30" y2="30"/>
+                        <line class="grid" x1="56" x2="548" y1="82.5" y2="82.5"/>
+                        <line class="grid" x1="56" x2="548" y1="135" y2="135"/>
+                        <line class="grid" x1="56" x2="548" y1="187.5" y2="187.5"/>
+                        <text x="46" y="34" text-anchor="end">100%</text>
+                        <text x="46" y="86.5" text-anchor="end">75%</text>
+                        <text x="46" y="139" text-anchor="end">50%</text>
+                        <text x="46" y="191.5" text-anchor="end">25%</text>
+
+                        <rect class="b1" x="77"  y="35.0"  width="26" height="205.0"/>
+                        <rect class="b2" x="107" y="30"    width="26" height="210"/>
+                        <rect class="b3" x="137" y="30"    width="26" height="210"/>
+
+                        <rect class="b1" x="197" y="40.3"  width="26" height="199.7"/>
+                        <rect class="b2" x="227" y="30"    width="26" height="210"/>
+                        <rect class="b3" x="257" y="36.1"  width="26" height="203.9"/>
+
+                        <rect class="b1" x="317" y="51"    width="26" height="189"/>
+                        <rect class="b2" x="347" y="48.3"  width="26" height="191.7"/>
+                        <rect class="b3" x="377" y="35.9"  width="26" height="204.1"/>
+
+                        <rect class="b1" x="437" y="156"   width="26" height="84"/>
+                        <rect class="b2" x="467" y="141.9" width="26" height="98.1"/>
+                        <rect class="b3" x="497" y="123.2" width="26" height="116.8"/>
+                        <text class="val" x="450" y="150" text-anchor="middle">40</text>
+                        <text class="val" x="480" y="136" text-anchor="middle">47</text>
+                        <text class="val" x="510" y="117" text-anchor="middle">56</text>
+
+                        <text class="hand" x="480" y="80" text-anchor="middle">gap opens here</text>
+                        <path class="pen" d="M480 88 Q 484 98 480 106 M474 100 L480 107 L486 100"/>
+
+                        <line class="zero" x1="56" x2="548" y1="240" y2="240"/>
+
+                        <text x="120" y="262" text-anchor="middle">Easy</text>
+                        <text x="240" y="262" text-anchor="middle">Medium</text>
+                        <text x="360" y="262" text-anchor="middle">Hard</text>
+                        <text x="480" y="262" text-anchor="middle">Frontier</text>
+                    </svg>
+                </div>
+                <figcaption id="fig2-cap">
+                    <b>Fig. 2.</b> Share of questions answered correctly, by difficulty tier.
+                </figcaption>
+            </figure>
+
+            <ul class="obs">
+                <li>API failures, cut-off answers and refusals are kept out of the score. Opus refused four PhD-level biology questions, which was enough to flip its ranking.</li>
+                <li><span class="note">every model "wrong" every time? suspect the key, not the models</span>Caught two faulty answer keys in public benchmarks by flagging questions every model "failed" on every try.</li>
+                <li>53 tests and an offline mock model run in GitHub Actions, so the pipeline is checked without an API key.</li>
+            </ul>
+
+            <div class="entry-links">
+                <a href="eval-harness.html">How it works →</a>
+                <a href="https://github.com/AlicanK-code/ai-eval-harness" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+        </div>
+        <span class="folio">4</span>
+    </section>
+
+    <!-- 5 -->
+    <section class="page" id="p5" data-anchor="e04">
+        <div class="page-head"><span class="kicker">Entry 04 · Email-Analyser</span><span class="stamp-sm">Oct 2026</span></div>
+        <div class="page-body" tabindex="-1">
+            <div class="entry-head"><span class="no">Entry 04</span><span class="date">Oct 2026</span><span>Node.js · Express · Gmail API</span></div>
+            <h2>Email-Analyser</h2>
+            <p class="q">Who actually fills my inbox?</p>
+
+            <p>
+                A web app that signs in with Google OAuth2 using a read-only scope, scans recent inbox messages,
+                and ranks sender domains by how many emails each one sent. The sign-in flow is protected with
+                state validation, server-side sessions and per-request credentials. Scanning is fast because it
+                fetches only message headers, in parallel batches.
+            </p>
+
+            <div class="entry-links">
+                <a href="https://github.com/AlicanK-code/email-analyser" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+        </div>
+        <span class="folio">5</span>
+    </section>
+
+    <!-- 6 -->
+    <section class="page" id="p6" data-anchor="e03">
+        <div class="page-head"><span class="kicker">Entry 03 · Daybreak</span><span class="stamp-sm">Oct 2026</span></div>
+        <div class="page-body" tabindex="-1">
+            <div class="entry-head"><span class="no">Entry 03</span><span class="date">Oct 2026</span><span>React · TypeScript · Supabase</span></div>
+            <h2>Daybreak</h2>
+            <p class="q">Can habit tracking feel like a game, and can I ship it properly?</p>
+
+            <div class="result">
+                <span class="label">Result</span>
+                <p><span class="hl">Shipped and live:</span> an installable, offline-capable app with XP, levels, streaks and trophies, plus a demo mode that needs no account.</p>
+            </div>
+
+            <figure>
+                <span class="note">try the demo, no sign-up needed</span>
+                <a class="taped" href="https://daybreak-pearl.vercel.app" target="_blank" rel="noopener" aria-label="Open the Daybreak live demo">
+                    <img src="images/daybreak-today.png" alt="Daybreak's Today view: a level 9 XP bar, a daily progress ring and a list of habits with streaks and XP rewards" loading="lazy">
+                </a>
+                <figcaption><b>Fig. 3.</b> The Today view in demo mode. Ticking a habit updates the screen instantly and rolls back if the server rejects it.</figcaption>
+            </figure>
+
+            <ul class="obs">
+                <li>A pure game engine derives all progress from completion history, so game rules can change without data migrations.</li>
+                <li>Optimistic updates with automatic rollback (TanStack Query), behind one interface with two backends: Supabase and an offline demo.</li>
+                <li>User data protected by PostgreSQL Row Level Security.</li>
+                <li>124 unit tests (Vitest) and Playwright end-to-end tests run in CI on every push, with tagged releases.</li>
+            </ul>
+
+            <div class="entry-links">
+                <a href="https://daybreak-pearl.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+                <a href="https://github.com/AlicanK-code/daybreak" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+        </div>
+        <span class="folio">6</span>
+    </section>
+
+    <!-- 7 -->
+    <section class="page" id="p7" data-anchor="e02">
+        <div class="page-head"><span class="kicker">Entry 02 · MyHealth</span><span class="stamp-sm">Jun 2025</span></div>
+        <div class="page-body" tabindex="-1">
+            <div class="entry-head"><span class="no">Entry 02</span><span class="date">Jun 2025</span><span>Java · JavaFX · MySQL</span></div>
+            <h2>MyHealth</h2>
+            <p class="q">Can a simple app reduce missed healthcare appointments?</p>
+            <p>
+                My final-year dissertation, marked 70%. A Java desktop app with a JavaFX interface and a MySQL
+                database, designed in Visual Paradigm and built with an Agile process.
+            </p>
+            <div class="entry-links">
+                <a href="https://github.com/AlicanK-code/MyHealth-Dissertation" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+        </div>
+        <span class="folio">7</span>
+    </section>
+
+    <!-- 8 -->
+    <section class="page" id="p8" data-anchor="e01">
+        <div class="page-head"><span class="kicker">Entry 01 · Healthcare funding viz</span><span class="stamp-sm">2024</span></div>
+        <div class="page-body" tabindex="-1">
+            <div class="entry-head"><span class="no">Entry 01</span><span class="date">2024</span><span>Elm · Vega-Lite · ONS data</span></div>
+            <h2>UK Healthcare Funding vs. Patient Satisfaction</h2>
+            <p class="q">Did more regional health spending mean happier patients?</p>
+            <p>
+                Interactive maps and charts of Office for National Statistics data. Between 2019 and 2022,
+                rising regional healthcare spending coincided with falling GP patient satisfaction, consistent
+                with pandemic-related strain on the system.
+            </p>
+            <div class="entry-links">
+                <a href="https://github.com/AlicanK-code/DataVisualisationModule-Project" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+        </div>
+        <span class="folio">8</span>
+    </section>
+
+    <!-- 9 -->
+    <section class="page" id="p9" data-anchor="experience">
+        <div class="page-head"><span class="kicker">Back pages · Experience</span><span class="stamp-sm">CV</span></div>
+        <div class="page-body" tabindex="-1">
+            <span class="label">Back pages</span>
+            <h2>Experience</h2>
+
+            <div class="job">
+                <p class="when">Feb 2026 – now · Remote</p>
+                <h3>Member of Core Team</h3>
+                <p class="org">Fleet AI, Inc.</p>
+                <p>
+                    I design the benchmarks frontier LLM agents are measured against: a large-scale dataset of
+                    realistic, multi-step workflows, with rubrics that can be verified programmatically instead
+                    of read by a human. LLM-as-a-judge where an answer needs judging, string-match verification
+                    where it does not, and debugging the verifier logic itself when that is the part at fault.
+                </p>
+                <ul>
+                    <li>Led environment QA across technology (including SRE), healthcare, finance and legal domains.</li>
+                    <li>Reviewed hundreds of agent runs for failure modes and reasoning errors; co-led a project delivering 500 production-ready tasks.</li>
+                    <li>Managed two mentor groups (100 people), coaching writers and QAs 1:1.</li>
+                </ul>
+                <span class="note">entries 05 and 06 ask the same questions in the open</span>
+            </div>
+        </div>
+        <span class="folio">9</span>
+    </section>
+
+    <!-- 10 -->
+    <section class="page" id="p10">
+        <div class="page-head"><span class="kicker">Back pages · Experience</span><span class="stamp-sm">cont.</span></div>
+        <div class="page-body" tabindex="-1">
+            <p class="contd">Experience, continued</p>
+
+            <div class="job">
+                <p class="when">Sep 2023 – Sep 2024 · London</p>
+                <h3>Business Information Analyst</h3>
+                <p class="org">West London NHS Trust</p>
+                <ul>
+                    <li>Produced statutory reports and service pathways using MSSQL, Power BI, Tableau and Excel, automating recurring tasks with VBA.</li>
+                    <li>Built dashboards from multiple data sources and presented findings to senior leadership.</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <p class="when">2021 – 2025 · London</p>
+                <h3>BSc Computer Science (Hons), 2:1</h3>
+                <p class="org">City St George's, University of London</p>
+                <ul>
+                    <li>Top modules: Object-Oriented Analysis &amp; Design (83%), Programming in C++ (81.4%), Algorithms (77.6%).</li>
+                </ul>
+            </div>
+        </div>
+        <span class="folio">10</span>
+    </section>
+
+    <!-- 11 -->
+    <section class="page" id="p11" data-anchor="toolkit">
+        <div class="page-head"><span class="kicker">Back pages · Toolkit</span><span class="stamp-sm">Tools</span></div>
+        <div class="page-body" tabindex="-1">
+            <h2>Toolkit</h2>
+            <dl class="skills">
+                <div><dt>AI &amp; evaluation</dt><dd>LLM agent evaluation, benchmark &amp; dataset design, rubric design, LLM-as-a-judge, RLHF, multimodal annotation, prompt engineering, AI-assisted development (Claude Code)</dd></div>
+                <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL, Java, C++</dd></div>
+                <div><dt>Frameworks &amp; APIs</dt><dd>React, Node.js, Express, TanStack Query, Tailwind CSS, JavaFX, REST, OAuth2</dd></div>
+                <div><dt>Data</dt><dd>PostgreSQL (Supabase), MySQL, MSSQL, Power BI, Tableau, Excel/VBA</dd></div>
+                <div><dt>Testing &amp; tools</dt><dd>pytest, Vitest, Playwright, GitHub Actions, Vercel, Linux</dd></div>
+            </dl>
+        </div>
+        <span class="folio">11</span>
+    </section>
+
+    <!-- 12 -->
+    <section class="page" id="p12" data-anchor="contact">
+        <div class="page-head"><span class="kicker">Back pages · Contact</span><span class="stamp-sm">Write</span></div>
+        <div class="page-body" tabindex="-1">
+            <span class="label">Contact</span>
+            <h2>Get in touch</h2>
+            <p class="big">Open to roles in AI evaluation and software engineering.</p>
+            <p>The best way to reach me is <a href="mailto:alicank996@gmail.com">alicank996@gmail.com</a>. Happy to talk through any entry in detail.</p>
+            <span class="note">including the ones that did not work</span>
+            <div class="links">
+                <a href="https://github.com/AlicanK-code" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://linkedin.com/in/alican-kaplan-131208285" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <p class="imprint">© <span id="year">2026</span> Alican Kaplan</p>
+        </div>
+        <span class="folio">12</span>
+    </section>
+
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    var SPREADS = [
+        ['p1', 'p2'], ['p3', 'p4'], ['p5', 'p6'],
+        ['p7', 'p8'], ['p9', 'p10'], ['p11', 'p12']
+    ];
+    var OPEN_AFTER = 2600;   // ms the book sits closed before it opens itself
+    var COVER_MS = 1150;
+
+    var area = document.querySelector('.book-area');
+    var book = document.getElementById('book');
+    var flip = document.getElementById('flip');
+    var store = document.getElementById('page-store');
+    var live = document.getElementById('live');
+    var prevBtn = document.querySelector('.turn-prev');
+    var nextBtn = document.querySelector('.turn-next');
+
+    var slots = {
+        left: document.querySelector('.leaf-left .slot'),
+        right: document.querySelector('.leaf-right .slot'),
+        front: document.querySelector('.face.front .slot'),
+        back: document.querySelector('.face.back .slot')
+    };
+
+    var pages = {};
+    Array.prototype.forEach.call(store.querySelectorAll('.page'), function (p) { pages[p.id] = p; });
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var current = 0;
+    var busy = false;
+    var timer = null;
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---- moving pages between slots ---- */
+
+    function put(slot, id) {
+        var page = pages[id];
+        slot.replaceChildren(page);
+        var body = page.querySelector('.page-body');
+        if (body) body.scrollTop = 0;
+        page.classList.remove('is-scrolled');
+    }
+
+    // Anything not on the open spread goes back to the store, so no page is
+    // left sitting inside the hidden turning sheet.
+    function tidy() {
+        var keep = SPREADS[current];
+        Object.keys(pages).forEach(function (id) {
+            if (keep.indexOf(id) === -1 && pages[id].parentNode !== store) store.appendChild(pages[id]);
+        });
+    }
+
+    function render() {
+        put(slots.left, SPREADS[current][0]);
+        put(slots.right, SPREADS[current][1]);
+        tidy();
+        markOverflow();
+    }
+
+    // Mark the pages whose text runs past the foot, so only those get the
+    // fade that says "there is more here".
+    function markOverflow() {
+        SPREADS[current].forEach(function (id) {
+            var page = pages[id];
+            var body = page.querySelector('.page-body');
+            page.classList.toggle('is-scrollable', !!body && body.scrollHeight - body.clientHeight > 4);
+        });
+    }
+
+    // Scroll does not bubble, so listen on the way down. Once a page has moved
+    // off its first line, fade its head so text is not sliced by the rule.
+    document.addEventListener('scroll', function (e) {
+        var body = e.target;
+        if (!body.classList || !body.classList.contains('page-body')) return;
+        var page = body.closest('.page');
+        if (page) page.classList.toggle('is-scrolled', body.scrollTop > 4);
+    }, true);
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(markOverflow, 150);
+    });
+
+    function setTransform(deg, animate) {
+        if (!animate) {
+            flip.style.transition = 'none';
+            flip.style.transform = 'translateZ(4px) rotateY(' + deg + 'deg)';
+            void flip.offsetWidth;          // flush, so the next change animates
+            flip.style.transition = '';
+        } else {
+            flip.style.transform = 'translateZ(4px) rotateY(' + deg + 'deg)';
+        }
+    }
+
+    /* ---- turning ---- */
+
+
+    /* ---- the sound of a page turning ---------------------------------
+       Synthesised, not sampled, so there is no audio file to license, host
+       or download.
+
+       A page riffle is not one sound. It is dozens of very short ones as the
+       page edges snap past each other, packed tight at the start of the flick
+       and thinning towards the end -- which is why a single filtered sweep
+       reads as a whoosh and never as paper. So the turn is built out of
+       grains: bursts of noise a few milliseconds long, each through a narrow
+       resonant filter. The resonance is what gives dry paper its rattle.
+       Pitch, length and loudness are randomised per grain, so two turns never
+       sound like one clip played twice.
+
+       GAIN is measured, not chosen: the variants were rendered offline and
+       matched on loudness. Setting them by ear had them 13 dB apart. */
+    var sound = (function () {
+        var GRAINS = 22;      // bursts of noise per turn
+        var SPREAD = 0.26;    // seconds the whole gesture lasts
+        var SKEW = 0.9;       // below 1 crowds the grains towards the start
+        var JITTER = 0.012;   // seconds of slop, so the grains are not a grid
+        var FREQ = 1900;      // centre of the resonant filter
+        var Q = 3.4;          // narrow enough to ring, not enough to whistle
+        var GAIN = 0.406;
+
+        var ctx = null;
+        var noise = null;
+        var on = true;
+        try { on = localStorage.getItem('sound') !== 'off'; } catch (err) {}
+
+        function rand(a, b) { return a + Math.random() * (b - a); }
+
+        function context() {
+            if (!ctx) {
+                var AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return null;
+                ctx = new AC();
+            }
+            // browsers hold the context suspended until a gesture resumes it
+            if (ctx.state === 'suspended') ctx.resume();
+            if (!noise) {
+                var len = Math.floor(ctx.sampleRate * 1.1);
+                noise = ctx.createBuffer(1, len, ctx.sampleRate);
+                var d = noise.getChannelData(0);
+                for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+            }
+            return ctx;
+        }
+
+        function grain(c, dest, at) {
+            var src = c.createBufferSource();
+            src.buffer = noise;
+            src.loop = true;
+
+            var f = c.createBiquadFilter();
+            f.type = 'bandpass';
+            f.frequency.value = FREQ * rand(0.72, 1.4);
+            f.Q.value = Q;
+
+            var dur = rand(0.004, 0.011);
+            var g = c.createGain();
+            g.gain.setValueAtTime(0.0001, at);
+            g.gain.linearRampToValueAtTime(0.62 * rand(0.45, 1), at + 0.0012);
+            g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+
+            src.connect(f);
+            f.connect(g);
+            g.connect(dest);
+            src.start(at, rand(0, 1));   // a different point in the noise each time
+            src.stop(at + dur + 0.01);
+        }
+
+        function turn(dir) {
+            if (!on) return;
+            var c = context();
+            if (!c) return;
+
+            var at = c.currentTime + 0.005;
+            var out = c.createGain();
+            // a backward turn is the quieter of the two, as it is on paper
+            out.gain.value = GAIN * (dir < 0 ? 0.82 : 1);
+            out.connect(c.destination);
+
+            for (var i = 0; i < GRAINS; i++) {
+                var u = i / (GRAINS - 1);
+                var when = at + Math.pow(u, SKEW) * SPREAD + rand(-JITTER, JITTER);
+                grain(c, out, Math.max(at, when));
+            }
+        }
+
+        return {
+            turn: turn,
+            isOn: function () { return on; },
+            set: function (next) {
+                on = next;
+                try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch (err) {}
+                if (on) turn(1);   // so you hear what you just switched on
+            }
+        };
+    })();
+
+    function go(target) {
+        target = Math.max(0, Math.min(SPREADS.length - 1, target));
+        if (busy || target === current || book.classList.contains('is-closed')) return;
+        sound.turn(target > current ? 1 : -1);
+
+        if (reduce) { current = target; render(); sync(); return; }
+
+        var dir = target > current ? 1 : -1;
+        var cur = SPREADS[current];
+        var nxt = SPREADS[target];
+        busy = true;
+
+        if (dir === 1) {
+            // lift the right-hand sheet; its reverse is the next left page
+            put(slots.front, cur[1]);
+            put(slots.back, nxt[0]);
+            put(slots.right, nxt[1]);
+            flip.classList.add('is-turning');
+            setTransform(0, false);
+            requestAnimationFrame(function () { setTransform(-180, true); });
+        } else {
+            // lay the left-hand sheet back down; its face is the previous right page
+            put(slots.front, nxt[1]);
+            put(slots.back, cur[0]);
+            put(slots.left, nxt[0]);
+            flip.classList.add('is-turning');
+            setTransform(-180, false);
+            requestAnimationFrame(function () { setTransform(0, true); });
+        }
+
+        var done = false;
+        var finish = function () {
+            if (done) return;
+            done = true;
+            flip.removeEventListener('transitionend', onEnd);
+            clearTimeout(guard);
+            current = target;
+            flip.classList.remove('is-turning');
+            setTransform(0, false);
+            render();
+            busy = false;
+            sync();
+            settle();
+        };
+        var onEnd = function (e) { if (e.target === flip && e.propertyName === 'transform') finish(); };
+        var guard = setTimeout(finish, 1400);
+        flip.addEventListener('transitionend', onEnd);
+    }
+
+    // Put the reader at the start of the new spread: the keyboard follows the
+    // page it just turned to, and the stacked phone layout scrolls back up.
+    function settle() {
+        var column = document.querySelector('.pages');
+        if (column) column.scrollTop = 0;
+        var body = pages[SPREADS[current][0]].querySelector('.page-body');
+        if (body) body.focus({ preventScroll: true });
+    }
+
+    /* ---- chrome that follows the current spread ---- */
+
+    function sync() {
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === SPREADS.length - 1;
+
+        live.textContent = 'Pages ' + (current * 2 + 1) + ' and ' + (current * 2 + 2) + ' of 12.';
+
+        if (history.replaceState) {
+            var anchor = current === 0 ? null
+                : (pages[SPREADS[current][0]].dataset.anchor || pages[SPREADS[current][1]].dataset.anchor);
+            history.replaceState(null, '', anchor ? '#' + anchor : location.pathname);
+        }
+    }
+
+    /* ---- opening the book ---- */
+
+    function open() {
+        if (!book.classList.contains('is-closed')) return;
+        clearTimeout(timer);
+        book.classList.remove('is-closed');
+        area.classList.remove('is-closed-area');
+        setTimeout(function () { book.classList.add('is-opened'); }, reduce ? 0 : COVER_MS);
+    }
+
+    document.getElementById('open-now').addEventListener('click', function () {
+        sound.turn(1);
+        open();
+    });
+
+    var soundBtn = document.querySelector('.sound-toggle');
+    soundBtn.setAttribute('aria-pressed', String(sound.isOn()));
+    soundBtn.addEventListener('click', function () {
+        sound.set(!sound.isOn());
+        soundBtn.setAttribute('aria-pressed', String(sound.isOn()));
+    });
+
+    /* ---- wiring ---- */
+
+    prevBtn.addEventListener('click', function () { go(current - 1); });
+    nextBtn.addEventListener('click', function () { go(current + 1); });
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-goto]');
+        if (!btn) return;
+        e.preventDefault();
+        open();
+        go(parseInt(btn.dataset.goto, 10));
+    });
+
+    var touchX = null, touchY = null;
+    var surface = document.querySelector('.stage');
+
+    surface.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) { touchX = null; return; }
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+    }, { passive: true });
+
+    surface.addEventListener('touchend', function (e) {
+        if (touchX === null || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        var dy = e.changedTouches[0].clientY - touchY;
+        touchX = null;
+        // Only a decisively sideways swipe turns the page, so scrolling a long
+        // entry never moves the book.
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+        open();
+        go(dx < 0 ? current + 1 : current - 1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === 'ArrowRight') { open(); go(current + 1); }
+        else if (e.key === 'ArrowLeft') { open(); go(current - 1); }
+    });
+
+    // A link from elsewhere on the site (eval-harness.html#e05, say) should
+    // turn the book rather than do nothing.
+    window.addEventListener('hashchange', function () {
+        var want = spreadFor((location.hash || '').replace('#', ''));
+        if (want !== null) { open(); go(want); }
+    });
+
+    document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var now = root.dataset.theme ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var next = now === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (err) {}
+    });
+
+    function spreadFor(anchor) {
+        if (!anchor) return null;
+        if (anchor === 'entries') return 1;
+        var found = null;
+        SPREADS.forEach(function (pair, i) {
+            pair.forEach(function (id) { if (pages[id].dataset.anchor === anchor) found = i; });
+        });
+        return found;
+    }
+
+    /* ---- first paint ---- */
+
+    // Deep links from the old site (#e05, #contact, …) still land on the
+    // right spread.
+    var landing = spreadFor((location.hash || '').replace('#', ''));
+    if (landing !== null) current = landing;
+
+    render();
+    sync();
+
+    // Web fonts change how much fits on a page, so measure again once they land.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(markOverflow);
+
+    if (reduce) {
+        open();
+    } else {
+        timer = setTimeout(open, current === 0 ? OPEN_AFTER : 900);
+    }
+}());
+</script>
+</body>
+</html>

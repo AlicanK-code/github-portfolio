@@ -1,0 +1,1385 @@
+/* =========================================================================
+   book-v3.0 — a bound book on a desk, turned page by page.
+   Painterly frame (watercolour washes, leather boards, sewn gutter),
+   crisp type. Two-page spread on desktop, stacked pages on small screens.
+   ========================================================================= */
+
+:root {
+    --desk-1: #d8c8ab;
+    --desk-2: #bda887;
+    --desk-3: #9c8464;
+
+    --paper: #f5ecd8;
+    --paper-2: #efe4cb;
+    --paper-edge: #e2d4b6;
+    --wash-1: rgba(190, 160, 110, 0.18);
+    --wash-2: rgba(150, 170, 160, 0.13);
+    --wash-3: rgba(200, 130, 90, 0.10);
+
+    --leather: #7a4428;
+    --leather-2: #5e3119;
+    --leather-3: #935734;
+    --gild: #d7b26b;
+    --stitch: #b23a2c;
+
+    --ink: #2e271d;
+    --ink-2: #584e3f;
+    --ink-3: #8a7c66;
+    --rule: #ded0b2;
+    --accent: #b0502a;
+    --accent-soft: rgba(176, 80, 42, 0.10);
+    --pen: #2b4f93;
+    --marker: rgba(246, 203, 92, 0.55);
+    --tape: rgba(222, 205, 160, 0.75);
+
+    --c1: #6a7fa8;
+    --c2: #c98a4b;
+    --c3: #b0502a;
+    --band: rgba(46, 39, 29, 0.08);
+    --band-edge: rgba(46, 39, 29, 0.28);
+
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+    --script: "Allura", "Snell Roundhand", cursive;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+    --flip-ms: 760ms;
+    --flip-ease: cubic-bezier(0.34, 0.05, 0.28, 1);
+    color-scheme: light;
+}
+
+/* Candlelit variant --------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --desk-1: #1a150f;
+        --desk-2: #120e09;
+        --desk-3: #080604;
+        --paper: #292218;
+        --paper-2: #322a1e;
+        --paper-edge: #1f1a12;
+        --wash-1: rgba(214, 180, 120, 0.10);
+        --wash-2: rgba(120, 160, 160, 0.08);
+        --wash-3: rgba(200, 120, 80, 0.10);
+        --leather: #4b2a18;
+        --leather-2: #2d180d;
+        --leather-3: #653a22;
+        --gild: #c9a460;
+        --stitch: #a8412f;
+        --ink: #efe5d2;
+        --ink-2: #c8bba3;
+        --ink-3: #94866e;
+        --rule: #443a28;
+        --accent: #e38b5f;
+        --accent-soft: rgba(227, 139, 95, 0.14);
+        --pen: #93b4ee;
+        --marker: rgba(230, 180, 60, 0.26);
+        --tape: rgba(200, 185, 140, 0.30);
+        --c1: #8ea3cc;
+        --c2: #d9a46a;
+        --c3: #e38b5f;
+        --band: rgba(239, 229, 210, 0.08);
+        --band-edge: rgba(239, 229, 210, 0.30);
+        color-scheme: dark;
+    }
+}
+
+:root[data-theme="dark"] {
+    --desk-1: #1a150f;
+    --desk-2: #120e09;
+    --desk-3: #080604;
+    --paper: #292218;
+    --paper-2: #322a1e;
+    --paper-edge: #1f1a12;
+    --wash-1: rgba(214, 180, 120, 0.10);
+    --wash-2: rgba(120, 160, 160, 0.08);
+    --wash-3: rgba(200, 120, 80, 0.10);
+    --leather: #4b2a18;
+    --leather-2: #2d180d;
+    --leather-3: #653a22;
+    --gild: #c9a460;
+    --stitch: #a8412f;
+    --ink: #efe5d2;
+    --ink-2: #c8bba3;
+    --ink-3: #94866e;
+    --rule: #443a28;
+    --accent: #e38b5f;
+    --accent-soft: rgba(227, 139, 95, 0.14);
+    --pen: #93b4ee;
+    --marker: rgba(230, 180, 60, 0.26);
+    --tape: rgba(200, 185, 140, 0.30);
+    --c1: #8ea3cc;
+    --c2: #d9a46a;
+    --c3: #e38b5f;
+    --band: rgba(239, 229, 210, 0.08);
+    --band-edge: rgba(239, 229, 210, 0.30);
+    color-scheme: dark;
+}
+
+/* ---------- Desk ---------- */
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+    margin: 0;
+    font-family: var(--serif);
+    color: var(--ink);
+    background: var(--desk-2);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+}
+
+/* Washed, painterly desk: broad colour pools rather than a flat fill. */
+.desk {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(90% 70% at 50% 8%, var(--desk-1), transparent 70%),
+        radial-gradient(70% 60% at 12% 92%, var(--desk-3), transparent 72%),
+        radial-gradient(80% 60% at 92% 80%, var(--desk-3), transparent 70%),
+        linear-gradient(170deg, var(--desk-1), var(--desk-2) 60%, var(--desk-3));
+}
+
+/* A faint grain so the wash does not read as a CSS gradient. */
+.desk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* ---------- The chrome: candlelight, and quiet ---------- */
+
+.theme-toggle,
+.sound-toggle {
+    position: fixed;
+    top: 16px;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid rgba(46, 39, 29, 0.22);
+    border-radius: 50%;
+    background: rgba(255, 250, 238, 0.35);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease;
+}
+
+.theme-toggle { right: 18px; }
+.sound-toggle { right: 60px; }
+
+.theme-toggle:hover,
+.sound-toggle:hover { background: rgba(255, 250, 238, 0.7); }
+
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .sound-toggle {
+    border-color: rgba(239, 229, 210, 0.22);
+    background: rgba(255, 250, 238, 0.07);
+}
+
+:root[data-theme="dark"] .theme-toggle:hover,
+:root[data-theme="dark"] .sound-toggle:hover { background: rgba(255, 250, 238, 0.14); }
+
+.theme-toggle svg,
+.sound-toggle svg { width: 16px; height: 16px; }
+
+/* Muted: the waves go and the slash arrives, so the state reads at a glance. */
+.sound-toggle .slash { opacity: 0; transition: opacity 150ms ease; }
+.sound-toggle .wave { opacity: 1; transition: opacity 150ms ease; }
+.sound-toggle[aria-pressed="false"] .slash { opacity: 1; }
+.sound-toggle[aria-pressed="false"] .wave { opacity: 0; }
+.sound-toggle[aria-pressed="false"] { color: var(--ink-3); }
+
+/* ---------- Stage ---------- */
+
+.stage {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 46px clamp(10px, 4vw, 54px) 58px;
+    perspective: 2600px;
+    perspective-origin: 50% 46%;
+}
+
+.book-area {
+    position: relative;
+    width: min(980px, 100%);
+    height: min(780px, 100%);
+}
+
+/* ---------- The book ---------- */
+
+.book {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 1150ms var(--flip-ease);
+}
+
+.book.is-closed { transform: translateX(-25%); }
+
+/* Leather boards, a touch larger than the paper, as a real binding is. */
+.board {
+    position: absolute;
+    top: -13px;
+    bottom: -13px;
+    width: calc(50% + 13px);
+    transform: translateZ(-14px);
+    background:
+        radial-gradient(120% 90% at 30% 10%, var(--leather-3), transparent 60%),
+        linear-gradient(160deg, var(--leather), var(--leather-2));
+    box-shadow: 0 34px 70px -24px rgba(0, 0, 0, 0.62);
+}
+
+.board-left { left: -13px; border-radius: 12px 3px 3px 12px; }
+.board-right { right: -13px; border-radius: 3px 12px 12px 3px; }
+
+
+/* The paper block */
+.pages {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    transform-style: preserve-3d;
+}
+
+.leaf {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    background:
+        radial-gradient(60% 50% at 20% 15%, var(--wash-1), transparent 70%),
+        radial-gradient(55% 45% at 85% 75%, var(--wash-2), transparent 72%),
+        radial-gradient(45% 40% at 70% 20%, var(--wash-3), transparent 70%),
+        linear-gradient(var(--paper), var(--paper));
+}
+
+/* Closed, the left half is folded under the cover and travels with it as the
+   book opens, so it is revealed by the cover rather than fading in through it.
+   Both are hinged at the spine and sweep at the same rate, and the cover is a
+   little larger and sits in front, so it covers this the whole way round. */
+.board-left,
+.leaf-left {
+    transform-origin: right center;
+    transition: transform 1150ms var(--flip-ease);
+}
+
+.board-left { transform: translateZ(-14px) rotateY(0deg); }
+.book.is-closed .board-left { transform: translateZ(-14px) rotateY(180deg); }
+.book.is-closed .leaf-left { transform: rotateY(180deg); }
+
+/* The outer page edges sit too far from the hinge to sweep with it; they are
+   swapped in under the cover at the instant it lands. */
+.book:not(.is-opened) .edges-left { visibility: hidden; }
+
+/* The valley at the spine is drawn once, by .gutter. The leaves used to add
+   their own inset shadow on top of it, which stacked into a dark band wide
+   enough to crowd the text. */
+.leaf-left { border-radius: 7px 0 0 7px; }
+.leaf-right { border-radius: 0 7px 7px 0; }
+
+/* The sewn gutter: a shadow valley with red cross-stitches down it. */
+.gutter {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 58px;
+    transform: translateX(-50%) translateZ(0.2px);
+    pointer-events: none;
+    background: linear-gradient(90deg,
+        rgba(90, 60, 25, 0) 0%,
+        rgba(90, 60, 25, 0.10) 28%,
+        rgba(80, 52, 20, 0.26) 42%,
+        rgba(62, 38, 14, 0.40) 50%,
+        rgba(80, 52, 20, 0.26) 58%,
+        rgba(90, 60, 25, 0.10) 72%,
+        rgba(90, 60, 25, 0) 100%);
+}
+
+.gutter::after {
+    content: "";
+    position: absolute;
+    top: 42px;
+    bottom: 42px;
+    left: 50%;
+    width: 5px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(
+        var(--stitch) 0 9px,
+        transparent 9px 27px);
+    opacity: 0.55;
+    border-radius: 3px;
+}
+
+/* Edges of the paper block, so the book has visible thickness. */
+.edges {
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    width: 7px;
+    transform: translateZ(-1px);
+    background: repeating-linear-gradient(90deg,
+        var(--paper-edge) 0 1px,
+        rgba(140, 110, 70, 0.30) 1px 2px);
+    pointer-events: none;
+}
+
+.edges-left { left: -7px; border-radius: 4px 0 0 4px; }
+.edges-right { right: -7px; border-radius: 0 4px 4px 0; }
+
+
+/* On the wide layout the ribbon speaks for itself; on a phone it needs a word. */
+.ribbon-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Ribbon bookmark, which doubles as the way back to the contents */
+.ribbon {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    top: auto;
+    bottom: -46px;
+    right: 96px;
+    width: 19px;
+    height: 56px;
+    transform: translateZ(-6px);
+    background: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 400ms ease 600ms, visibility 0ms linear 600ms;
+}
+
+.ribbon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #a8352c, #7d2520);
+    box-shadow: 0 7px 14px -7px rgba(0, 0, 0, 0.6);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+
+/* The button is only the tail that hangs clear of the pages, so nothing of it
+   is buried behind them; the length above is painted, not clickable. */
+.ribbon::before {
+    content: "";
+    position: absolute;
+    top: -124px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(180deg, #a8352c, #7d2520);
+    box-shadow: 0 7px 14px -7px rgba(0, 0, 0, 0.6);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    transition: transform 160ms ease;
+}
+
+.book:not(.is-closed) .ribbon:hover::before,
+.book:not(.is-closed) .ribbon:focus-visible::before { transform: translateY(7px); }
+
+.book:not(.is-closed) .ribbon { opacity: 1; visibility: visible; transition-delay: 600ms, 0ms, 0ms; }
+
+/* ---------- A page ---------- */
+
+.slot { position: absolute; inset: 0; display: flex; }
+
+.page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: clamp(26px, 3.4vh, 44px) clamp(26px, 3vw, 54px) 56px;
+}
+
+.leaf-left .page, .face.back .page { padding-right: clamp(46px, 4vw, 68px); }
+.leaf-right .page, .face.front .page { padding-left: clamp(46px, 4vw, 68px); }
+
+.page-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    flex: none;
+    margin-bottom: 14px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.page-head .kicker { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page-head .stamp-sm { font-family: var(--mono); letter-spacing: 0.08em; }
+
+.page-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 95, 55, 0.35) transparent;
+}
+
+/* The body is focused after a turn so the arrow keys scroll it. It is a
+   scroll region rather than a control, and the turned page is its own
+   indicator, so the ring would only draw a box round the text. */
+.page-body:focus,
+.page-body:focus-visible { outline: none; }
+
+.page-body::-webkit-scrollbar { width: 8px; }
+.page-body::-webkit-scrollbar-thumb { background: rgba(120, 95, 55, 0.3); border-radius: 4px; }
+.page-body::-webkit-scrollbar-track { background: transparent; }
+
+/* Scrolled text should dissolve under the running head, not be sliced by it. */
+.page.is-scrolled .page-body {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+}
+
+/* Faded bottom so scrolled text dissolves into the page rather than cutting.
+   Only drawn on a page that really does continue past the fold. */
+.page.is-scrollable::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 42px;
+    height: 34px;
+    pointer-events: none;
+    background: linear-gradient(transparent, var(--paper));
+    opacity: 0.9;
+}
+
+.folio {
+    position: absolute;
+    bottom: 20px;
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-3);
+}
+
+.leaf-left .folio, .face.back .folio { left: 50%; transform: translateX(-50%); margin-left: -34px; }
+.leaf-right .folio, .face.front .folio { left: 50%; transform: translateX(-50%); margin-left: 34px; }
+
+/* ---------- Typography on the page ---------- */
+
+.page h1 {
+    margin: 0 0 6px;
+    font-size: clamp(2.1rem, 3.4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+}
+
+.page h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+}
+
+.page h3 { margin: 0 0 2px; font-size: 1.07rem; font-weight: 600; }
+
+.page p { margin: 0 0 15px; font-size: 1rem; line-height: 1.62; color: var(--ink-2); }
+
+.page a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+.label {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+/* Entry furniture */
+.entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+}
+
+.entry-head .no { color: var(--accent); font-weight: 500; }
+.entry-head .date::before, .entry-head span:last-child::before { content: "· "; color: var(--rule); }
+
+.q {
+    margin: 0 0 16px !important;
+    font-size: 1.14rem !important;
+    font-style: italic;
+    line-height: 1.45 !important;
+    color: var(--ink) !important;
+}
+
+.q::before { content: "Q. "; font-style: normal; font-family: var(--sans); font-size: 0.72em; letter-spacing: 0.14em; color: var(--accent); }
+
+.hl {
+    background: linear-gradient(transparent 52%, var(--marker) 52%, var(--marker) 92%, transparent 92%);
+    padding: 0 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.page del { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--ink-3); }
+
+.note {
+    display: block;
+    margin: -2px 0 16px;
+    font-family: var(--hand);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.12;
+    color: var(--pen);
+    transform: rotate(-0.8deg);
+}
+
+.note::before { content: "✎ "; font-size: 0.85em; }
+
+.result {
+    margin: 0 0 18px;
+    padding: 13px 17px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    background: var(--accent-soft);
+}
+
+.result .label { display: block; margin-bottom: 3px; color: var(--accent); }
+.result p { margin: 0; font-size: 1.04rem; line-height: 1.48; color: var(--ink); }
+
+ul.obs { margin: 0 0 18px; padding-left: 1.1em; color: var(--ink-2); }
+ul.obs li { margin-bottom: 7px; font-size: 0.95rem; line-height: 1.55; }
+ul.obs li::marker { color: var(--accent); }
+
+.todo { margin: 4px 0 18px; }
+.todo .label { display: block; margin-bottom: 5px; }
+.todo ul { list-style: none; margin: 0; padding: 0; }
+
+.todo li {
+    position: relative;
+    margin-bottom: 3px;
+    padding-left: 27px;
+    font-family: var(--hand);
+    font-size: 20px;
+    line-height: 1.28;
+    color: var(--pen);
+}
+
+.todo li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 5px;
+    width: 13px;
+    height: 13px;
+    border: 1.6px solid var(--pen);
+    border-radius: 2px;
+    opacity: 0.8;
+}
+
+figure { margin: 0 0 18px; }
+
+.figure-box {
+    padding: 16px 16px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--paper-2);
+}
+
+.figure-box svg { display: block; width: 100%; height: auto; }
+
+figcaption {
+    margin-top: 10px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-3);
+}
+
+figcaption b { color: var(--ink-2); }
+
+.chart text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+.chart .val { fill: var(--ink); font-weight: 500; }
+.chart .hand { font-family: var(--hand); font-size: 21px; font-weight: 600; fill: var(--pen); }
+.chart .pen { stroke: var(--pen); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .zero { stroke: var(--ink-3); stroke-width: 1; }
+.chart .band { fill: var(--band); }
+.chart .band-edge { stroke: var(--band-edge); stroke-width: 1.5; }
+.chart .stem { stroke: var(--accent); stroke-width: 2.5; }
+.chart .dot { fill: var(--accent); }
+.chart .b1 { fill: var(--c1); }
+.chart .b2 { fill: var(--c2); }
+.chart .b3 { fill: var(--c3); }
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 16px;
+    margin: 0 0 9px;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-3);
+}
+
+.legend span { display: inline-flex; align-items: center; }
+
+.legend span::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 2px;
+    background: var(--c, var(--accent));
+}
+
+.legend .l-gain::before { border-radius: 50%; }
+.legend .l-band::before { background: var(--band); outline: 1px solid var(--band-edge); outline-offset: -1px; }
+
+.taped {
+    position: relative;
+    display: block;
+    margin-top: 12px;
+    padding: 9px;
+    background: #fffdf8;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 10px 26px -12px rgba(0, 0, 0, 0.4);
+    transform: rotate(-0.7deg);
+}
+
+.taped::before, .taped::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 80px;
+    height: 24px;
+    background: var(--tape);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.taped::before { left: 16px; transform: rotate(-6deg); }
+.taped::after { right: 16px; transform: rotate(5deg); }
+
+.taped img { display: block; width: 100%; height: 250px; object-fit: cover; object-position: top center; }
+
+.entry-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+/* ---------- Title page ---------- */
+
+.title-page .quill-art {
+    display: block;
+    width: 104px;
+    height: auto;
+    margin: 0 0 14px;
+}
+
+.quill-art .feather { fill: rgba(43, 79, 147, 0.10); stroke: var(--ink-2); stroke-width: 2; }
+.quill-art .barbs path { stroke: var(--ink-3); stroke-width: 1.2; fill: none; stroke-linecap: round; }
+.quill-art .shaft { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-linecap: round; }
+.quill-art .bottle { fill: rgba(29, 42, 68, 0.14); stroke: var(--ink-2); stroke-width: 2; }
+.quill-art .shine { stroke: rgba(255, 255, 255, 0.75); stroke-width: 3; fill: none; stroke-linecap: round; }
+.quill-art .tag { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5; }
+.quill-art .tag-text { font-family: var(--serif); font-size: 15px; font-style: italic; fill: var(--ink-2); }
+
+.stamp {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 12px;
+    border: 1.5px solid var(--accent);
+    border-radius: 3px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    transform: rotate(-1.4deg);
+    opacity: 0.88;
+}
+
+.role {
+    margin: 0 0 16px !important;
+    font-size: 1.16rem !important;
+    font-style: italic;
+    color: var(--ink-2) !important;
+}
+
+.lede { font-size: 1.04rem !important; line-height: 1.68 !important; }
+
+.lede-2 {
+    margin-top: 12px !important;
+    font-size: 1.04rem !important;
+    line-height: 1.68 !important;
+}
+
+/* The one line a recruiter is looking for, given its own rule so it is
+   readable without turning a page. Repeats what the contact page has always
+   said in public -- it is placed here, not newly disclosed. */
+.seeking {
+    margin: 20px 0 4px !important;
+    padding-top: 11px;
+    border-top: 1px solid var(--rule);
+    font-size: 1.04rem !important;
+    font-style: italic;
+    color: var(--ink) !important;
+}
+
+.lede::first-letter {
+    float: left;
+    margin: 6px 9px 0 0;
+    font-size: 3.4em;
+    line-height: 0.76;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+.page .signature {
+    margin: 10px 0 2px !important;
+    font-size: 52px !important;
+    font-family: var(--script);
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 1;
+    color: var(--pen);
+    opacity: 0.92;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 12px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+/* ---------- Contents page ---------- */
+
+.toc { list-style: none; margin: 0 0 22px; padding: 0; counter-reset: toc; }
+
+.toc li { counter-increment: toc; margin-bottom: 2px; }
+
+.toc button {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 4px;
+    border: 0;
+    border-bottom: 1px dotted var(--rule);
+    background: none;
+    font-family: var(--serif);
+    font-size: 1.04rem;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.toc button:hover, .toc button:focus-visible { color: var(--accent); background: var(--accent-soft); }
+
+.toc .num { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.toc .ttl { flex: 1; }
+.toc .when { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+
+.toc-note { font-family: var(--hand); font-size: 21px; color: var(--pen); }
+
+/* ---------- Back pages ---------- */
+
+.job { margin-bottom: 20px; }
+.job .when { margin: 0 0 2px !important; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3) !important; }
+.job .org { margin: 0 0 7px !important; font-size: 0.96rem !important; color: var(--accent) !important; }
+.job ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); }
+.job li { margin-bottom: 5px; font-size: 0.93rem; line-height: 1.5; }
+
+.skills { margin: 0; }
+.skills > div { margin-bottom: 14px; }
+.skills dt { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); }
+.skills dd { margin: 4px 0 0; font-size: 0.96rem; line-height: 1.6; color: var(--ink-2); }
+
+/* The second leaf of a section that runs over a page */
+.contd {
+    margin: 0 0 16px !important;
+    font-size: 0.95rem !important;
+    font-style: italic;
+    color: var(--ink-3) !important;
+}
+
+.imprint {
+    margin-top: 28px !important;
+    font-family: var(--sans);
+    font-size: 12px !important;
+    color: var(--ink-3) !important;
+}
+
+.big { font-size: 1.2rem !important; line-height: 1.55 !important; color: var(--ink) !important; }
+
+/* ---------- The turning leaf ---------- */
+
+.flip {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transform: translateZ(4px) rotateY(0deg);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.flip.is-turning { visibility: visible; transition: transform var(--flip-ms) var(--flip-ease); }
+
+.face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background:
+        radial-gradient(60% 50% at 20% 15%, var(--wash-1), transparent 70%),
+        radial-gradient(55% 45% at 85% 75%, var(--wash-2), transparent 72%),
+        linear-gradient(var(--paper), var(--paper));
+    box-shadow: 0 0 40px -14px rgba(70, 45, 18, 0.5);
+}
+
+.face.front { transform: rotateY(0deg); border-radius: 0 7px 7px 0; }
+.face.back { transform: rotateY(180deg); border-radius: 7px 0 0 7px; }
+
+/* Light catching the curve of the turning sheet. */
+.face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--flip-ms) var(--flip-ease);
+}
+
+.face.front::before { background: linear-gradient(90deg, rgba(60, 40, 15, 0.26), transparent 36%); }
+.face.back::before { background: linear-gradient(270deg, rgba(60, 40, 15, 0.26), transparent 36%); }
+
+.flip.is-turning .face::before { opacity: 1; }
+
+/* ---------- Front cover ---------- */
+
+.cover {
+    position: absolute;
+    top: -13px;
+    bottom: -13px;
+    left: 50%;
+    width: calc(50% + 13px);
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transform: translateZ(14px) rotateY(0deg);
+    transition: transform 1150ms var(--flip-ease);
+}
+
+.book:not(.is-closed) .cover { transform: translateZ(14px) rotateY(-180deg); }
+.book.is-opened .cover { visibility: hidden; }
+
+.cover-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.cover-face.front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 46px 34px;
+    border-radius: 3px 12px 12px 3px;
+    background:
+        radial-gradient(130% 100% at 24% 8%, var(--leather-3), transparent 58%),
+        linear-gradient(155deg, var(--leather), var(--leather-2));
+    box-shadow: 0 40px 80px -26px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    text-align: center;
+    color: var(--gild);
+}
+
+/* grain on the leather */
+.cover-face.front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* debossed double rule, as on a bound board */
+.cover-rule {
+    position: absolute;
+    inset: 22px;
+    border: 1.5px solid rgba(215, 178, 107, 0.5);
+    border-radius: 2px;
+}
+
+.cover-rule::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(215, 178, 107, 0.28);
+    border-radius: 1px;
+}
+
+.cover-face.front .quill-art { width: 128px; height: auto; margin-bottom: 16px; position: relative; z-index: 1; }
+
+.cover-face.front .quill-art .feather { fill: rgba(215, 178, 107, 0.12); stroke: var(--gild); stroke-width: 2; }
+.cover-face.front .quill-art .barbs path { stroke: rgba(215, 178, 107, 0.75); stroke-width: 1.2; fill: none; stroke-linecap: round; }
+.cover-face.front .quill-art .shaft { stroke: var(--gild); stroke-width: 2; fill: none; stroke-linecap: round; }
+.cover-face.front .quill-art .bottle { fill: rgba(0, 0, 0, 0.2); stroke: var(--gild); stroke-width: 2; }
+.cover-face.front .quill-art .shine { stroke: rgba(255, 240, 210, 0.5); stroke-width: 3; fill: none; stroke-linecap: round; }
+.cover-face.front .quill-art .tag { fill: rgba(0, 0, 0, 0.25); stroke: var(--gild); stroke-width: 1.5; }
+.cover-face.front .quill-art .tag-text { font-family: var(--serif); font-size: 15px; font-style: italic; fill: var(--gild); }
+
+.cover-title {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: #f0d9a6;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.cover-sub {
+    position: relative;
+    z-index: 1;
+    margin: 8px 0 0;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: rgba(215, 178, 107, 0.8);
+}
+
+.cover-stamp {
+    position: relative;
+    z-index: 1;
+    margin-top: 26px;
+    padding: 6px 14px;
+    border: 1px solid rgba(215, 178, 107, 0.45);
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(215, 178, 107, 0.75);
+}
+
+/* the spine runs down the hinge side of the cover */
+.cover-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 16px;
+    border-radius: 3px 0 0 3px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.05));
+}
+
+.cover-spine::after {
+    content: "";
+    position: absolute;
+    top: 30px;
+    bottom: 30px;
+    left: 5px;
+    width: 4px;
+    background: repeating-linear-gradient(var(--stitch) 0 11px, transparent 11px 22px);
+    opacity: 0.75;
+    border-radius: 2px;
+}
+
+.cover-hint {
+    position: absolute;
+    left: 50%;
+    bottom: -42px;
+    transform: translateX(-50%);
+    z-index: 1;
+    font-family: var(--hand);
+    font-size: 20px;
+    white-space: nowrap;
+    color: rgba(255, 245, 225, 0.75);
+    opacity: 0;
+    animation: hint-in 500ms ease 1800ms forwards;
+}
+
+@keyframes hint-in { to { opacity: 1; } }
+
+.book:not(.is-closed) .cover-hint { display: none; }
+
+/* inside of the cover: an aged endpaper */
+.cover-face.back {
+    transform: rotateY(180deg);
+    border-radius: 12px 3px 3px 12px;
+    background:
+        radial-gradient(70% 60% at 30% 25%, rgba(190, 150, 95, 0.4), transparent 70%),
+        radial-gradient(60% 50% at 75% 80%, rgba(120, 80, 45, 0.35), transparent 72%),
+        linear-gradient(160deg, #cdb188, #ab8d63);
+}
+
+/* Clicking the closed cover opens it early. */
+.cover-button {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.book:not(.is-closed) .cover-button { display: none; }
+
+/* ---------- The quill on the desk ---------- */
+
+.desk-quill { display: none; }
+
+@media (min-width: 1360px) {
+    .desk-quill { display: block; }
+}
+
+/* It needs desk to stand on, so it is the first thing to go when the window
+   is narrow -- it is decoration, and the book has to come first. */
+.desk-quill {
+    position: absolute;
+    left: -184px;
+    bottom: 64px;
+    z-index: 30;
+    width: 166px;
+    height: auto;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 600ms ease 800ms;
+}
+
+.book-area:not(.is-closed-area) .desk-quill { opacity: 1; }
+
+.qv2 {
+    --qg1: #5d8b89;
+    --qg2: #2f6165;
+    --qg3: #14373b;
+    --q-ink: #0b2428;
+    --q-brass: #4b3e24;
+    --q-brass-2: #7d6840;
+}
+
+.qv2 { --qp1: #d0a974; --qp2: #96693a; --qp3: #593819; --q-rachis: #f1e4c9; --q-barb: #45290f; --q-barb-o: 0.38; }
+
+.q-shade { fill: rgba(58, 38, 16, 0.36); }
+.q-bleed { opacity: 0.24; }
+.q-plume { opacity: 0.95; }
+.q-glass { fill: url(#q2-glass); opacity: 0.93; }
+.q-ink { fill: #0b2428; opacity: 0.9; }
+.q-lip { fill: #0a1c20; opacity: 0.92; }
+.q-rim { fill: #ffffff; opacity: 0.12; }
+.q-brass { fill: #4b3e24; }
+.q-brass-2 { fill: #7d6840; }
+.q-mouth { fill: #0a1c20; opacity: 0.92; }
+.q-meniscus { fill: none; stroke: #cfdcd6; stroke-width: 1.6; opacity: 0.3; }
+.q-glint { fill: none; stroke: #ffffff; stroke-width: 4; stroke-linecap: round; opacity: 0.22; }
+.q-brass-line { fill: none; stroke: #2b2111; stroke-width: 1.6; opacity: 0.45; }
+
+/* ---- the ink, dripping -------------------------------------------------
+   Ink gathers at the mouth of the bottle, falls, and rings the pool at its
+   foot. The drop and the three rings all run on one 5.2s cycle and are
+   staggered by animation-delay rather than by script, so they stay in step
+   for as long as the page is open with no timer that can drift. The rings
+   are scaled rather than having their radii animated, because `rx` as an
+   animatable CSS property is still uneven across browsers; non-scaling-stroke
+   keeps the crest thin as the ring grows, which is what a real one does. */
+.q-pool { fill: #0b2428; opacity: 0.86; }
+.q-pool-sheen { fill: #d2e6e2; opacity: 0.12; }
+
+.q-drop {
+    transform-box: view-box;
+    transform-origin: 100px 412px;
+    animation: q-drip 5.2s linear infinite;
+}
+
+/* A near-black drop would vanish against the ink in the bottle it falls
+   past, so it carries a wet edge the whole way down. */
+.q-drop path { fill: #0b2428; stroke: #a9cfca; stroke-width: 0.8; stroke-opacity: 0.5; }
+
+.q-ring {
+    transform-box: view-box;
+    transform-origin: 100px 600px;
+    animation: q-ripple 5.2s linear infinite both;
+}
+
+.q-ring ellipse { fill: none; stroke: #c6e5e0; stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.q-ring-1 { animation-delay: 0.62s; }
+.q-ring-2 { animation-delay: 0.80s; }
+.q-ring-3 { animation-delay: 1.02s; }
+.q-ring-2 ellipse { stroke-opacity: 0.7; }
+.q-ring-3 ellipse { stroke-opacity: 0.45; }
+
+@keyframes q-drip {
+    0% {
+        transform: translateY(0) scale(0.45, 0.35);
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.5);
+    }
+    2% {
+        transform: translateY(2px) scale(1, 0.92);
+        opacity: 0.95;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.5);
+    }
+    11% { transform: translateY(182px) scale(0.82, 1.4); opacity: 0.95; }
+    12% { transform: translateY(188px) scale(1.55, 0.22); opacity: 0; }
+    100% { transform: translateY(188px) scale(1.55, 0.22); opacity: 0; }
+}
+
+@keyframes q-ripple {
+    0% {
+        transform: scale(0.18);
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.15, 0.65, 0.32, 1);
+    }
+    3% { opacity: 0.85; }
+    22% { opacity: 0.5; }
+    34% { transform: scale(4.2); opacity: 0; }
+    100% { transform: scale(4.2); opacity: 0; }
+}
+
+/* Decoration that moves on its own, so it is the first thing to stop. */
+@media (prefers-reduced-motion: reduce) {
+    .q-drop, .q-ring { display: none; }
+}
+
+.q-barbs { fill: none; stroke: #45290f; stroke-width: 1.3; stroke-linecap: round; opacity: 0.38; }
+.q-rachis { fill: none; stroke: #f1e4c9; stroke-width: 2.3; stroke-linecap: round; opacity: 0.8; }
+
+/* Candlelight: the feather has to lift off a dark desk, not sink into it. */
+:root[data-theme="dark"] .q-barbs { opacity: 0.5; }
+
+/* On a dark desk, ink on ink: the pool needs a wet edge to read at all. */
+:root[data-theme="dark"] .q-pool { stroke: #7fa8a3; stroke-opacity: 0.32; stroke-width: 1; }
+:root[data-theme="dark"] .q-pool-sheen { opacity: 0.2; }
+:root[data-theme="dark"] .q-shade { fill: rgba(0, 0, 0, 0.55); }
+:root[data-theme="dark"] .q-glint { opacity: 0.18; }
+:root[data-theme="dark"] .q-plume { opacity: 1; }
+:root[data-theme="dark"] .qv2 .g1 { stop-color: #6b9b99; }
+:root[data-theme="dark"] .qv2 .g2 { stop-color: #38757a; }
+:root[data-theme="dark"] .qv2 .g3 { stop-color: #1a4349; }
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .q-pool { stroke: #7fa8a3; stroke-opacity: 0.32; stroke-width: 1; }
+    :root:not([data-theme="light"]) .q-pool-sheen { opacity: 0.2; }
+    :root:not([data-theme="light"]) .q-shade { fill: rgba(0, 0, 0, 0.55); }
+    :root:not([data-theme="light"]) .q-glint { opacity: 0.18; }
+    :root:not([data-theme="light"]) .q-plume { opacity: 1; }
+    :root:not([data-theme="light"]) .qv2 .g1 { stop-color: #6b9b99; }
+    :root:not([data-theme="light"]) .qv2 .g2 { stop-color: #38757a; }
+    :root:not([data-theme="light"]) .qv2 .g3 { stop-color: #1a4349; }
+    :root:not([data-theme="light"]) .q-barbs { opacity: 0.5; }
+}
+
+/* ---------- Turn arrows, in the bottom corners ---------- */
+
+.turn {
+    position: absolute;
+    bottom: 10px;
+    z-index: 25;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 38px;
+    padding: 0;
+    border: 1.5px solid rgba(122, 68, 40, 0.5);
+    border-radius: 6px;
+    background: linear-gradient(var(--paper-2), var(--paper-edge));
+    color: var(--leather-2);
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba(94, 49, 25, 0.35), 0 8px 16px -8px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 400ms ease 650ms, visibility 0ms linear 650ms, transform 140ms ease, background 140ms ease;
+}
+
+:root[data-theme="dark"] .turn { color: var(--gild); border-color: rgba(201, 164, 96, 0.4); }
+
+.book-area:not(.is-closed-area) .turn {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 650ms, 650ms, 0ms, 0ms;
+}
+
+.turn:hover:not(:disabled) { transform: translateY(-1px); background: linear-gradient(var(--paper), var(--paper-2)); }
+.turn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 rgba(94, 49, 25, 0.35); }
+.turn:disabled { opacity: 0.3 !important; cursor: default; }
+
+.turn svg { width: 22px; height: 22px; }
+.turn-prev { left: 16px; }
+.turn-next { right: 16px; }
+
+/* ---------- Small screens: one stacked card, no 3D ---------- */
+
+@media (max-width: 900px) {
+    .stage { padding: 52px 10px 62px; perspective: none; }
+    .book-area { height: 100%; }
+    .book { transition: none; }
+    .book.is-closed { transform: none; }
+
+    .board-left, .edges-left, .edges-right, .gutter { display: none; }
+    .board-right { inset: -8px; width: auto; border-radius: 10px; }
+
+    .pages { flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
+    /* Stacked, the two leaves butt together: rounding each one would leave a
+       notch at the seam where the board shows through. */
+    .leaf { width: 100%; height: auto; flex: none; overflow: visible; box-shadow: none; }
+    .leaf-left { border-radius: 6px 6px 0 0; }
+    .leaf-right { border-radius: 0 0 6px 6px; border-top: 1px solid var(--rule); }
+    /* Stacked, nothing folds: the cover simply fades away. */
+    .leaf-left,
+    .book.is-closed .leaf-left { transform: none; transition: none; }
+    .book:not(.is-opened) .edges-left { visibility: visible; }
+
+    .slot { position: relative; inset: auto; }
+    .page { height: auto; min-height: 0; padding: 22px 20px 44px !important; }
+    .page-body { overflow: visible; }
+    .page::after { display: none; }
+    .folio { position: static; display: block; margin: 16px 0 0; text-align: center; transform: none !important; margin-left: 0 !important; }
+
+    .flip, .cover-spine { display: none; }
+
+    .cover { top: -8px; bottom: -8px; left: 0; width: 100%; transform: none; transition: opacity 700ms ease, transform 700ms ease; }
+    .book:not(.is-closed) .cover { transform: scale(1.04); opacity: 0; pointer-events: none; }
+    .cover-face.front { border-radius: 10px; }
+    .cover-face.back { display: none; }
+
+    .turn { bottom: -48px; }
+    .turn-prev { left: 4px; }
+    .turn-next { right: 4px; }
+
+    .ribbon {
+        top: auto;
+        bottom: -44px;
+        right: auto;
+        left: 50%;
+        width: auto;
+        height: auto;
+        transform: translateX(-50%) translateZ(0);
+        clip-path: none;
+        border-radius: 5px;
+        padding: 8px 16px;
+        background: linear-gradient(180deg, #a8352c, #7d2520);
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #f6e4cf;
+    }
+
+    .ribbon::before { display: none; }
+
+    .ribbon-label { position: static; width: auto; height: auto; clip-path: none; }
+
+    .taped img { height: 200px; }
+    .chart text { font-size: 15px; }
+    .chart .hand { font-size: 24px; }
+    .signature { font-size: 44px; }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .book, .cover, .flip.is-turning, .face::before, .leaf, .board, .ribbon, .turn {
+        transition-duration: 1ms !important;
+        transition-delay: 0ms !important;
+    }
+    .cover-hint { animation: none; opacity: 1; }
+}
+
+/* ---------- Utilities ---------- */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Pages waiting to be dealt into the spread. */
+.store { display: none; }
+
+/* ---------- Without JavaScript, read it as one long page ---------- */
+
+.no-js, .no-js body { height: auto; overflow: auto; }
+.no-js .stage { display: block; height: auto; padding-top: 70px; perspective: none; }
+.no-js .book-area { height: auto; }
+.no-js .book, .no-js .turn { display: none; }
+
+.no-js .store {
+    display: block;
+    width: min(760px, 100%);
+    margin: 0 auto;
+}
+
+.no-js .page {
+    height: auto;
+    margin-bottom: 26px;
+    padding: 30px 34px 34px;
+    border-radius: 8px;
+    background: var(--paper);
+    box-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.55);
+}
+
+.no-js .page-body { overflow: visible; }
+.no-js .page::after { display: none; }
+.no-js .folio { position: static; display: block; margin-top: 18px; transform: none; margin-left: 0; }
